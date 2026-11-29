@@ -1,0 +1,13 @@
+# November 2026 — Scheduled
+
+Posts queued to go live this month. No live link yet.
+
+| Folder | Notes |
+|--------|-------|
+| 05-vladislav-driver | Vladislav — the driver who doesn't panic |
+| 14-gas-humvee | Gas / Humvee axle |
+| 18-ivan-green-hair | Ivan / green hair / Danube |
+| 25-river-ridge-short | River ridge (short) |
+| 27-patch-short | The patch (short) |
+
+When a post goes live, move its folder into `archive/November/` and update `published.md`.
