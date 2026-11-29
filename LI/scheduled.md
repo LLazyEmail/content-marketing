@@ -18,6 +18,9 @@ When the post actually goes live, move the folder into `archive/<Month>/`, set `
 | 6 | December/19-black-quads-ilyas/ | Black Kvas / Eyeless |
 | 7 | November/07-care-package-patch/ | The care package patch |
 | 8 | November/001/ | Post 001 |
+| 9 | November/28-signed-flag/ | The signed flag |
+| 10 | November/30-second-in-command/ | Visiting my second-in-command |
+| 11 | November/32-victor-and-father/ | Victor and Father |
 
 ## How to mark a post as scheduled
 
