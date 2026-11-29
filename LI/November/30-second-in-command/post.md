@@ -1,6 +1,7 @@
 ---
 title: "Visiting my second-in-command"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, veterans, brotherhood]
 ---
 

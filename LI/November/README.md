@@ -12,4 +12,8 @@ Posts queued to go live this month. No live link yet.
 | 25-river-ridge-short | River ridge (short) |
 | 27-patch-short | The patch (short) |
 
+| 28-signed-flag | The signed flag |
+| 30-second-in-command | Visiting my second-in-command |
+| 32-victor-and-father | Victor and Father |
+
 When a post goes live, move its folder into `archive/November/` and update `published.md`.

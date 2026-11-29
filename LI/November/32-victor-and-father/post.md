@@ -1,6 +1,7 @@
 ---
 title: "Victor and Father"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, brotherhood]
 ---
 
