@@ -7,7 +7,7 @@ A post is on this list when the body is a stub (`Story to be written`) or has fe
 
 | Folder | Images | Status | Title |
 |--------|--------|--------|-------|
-| [07-care-package-patch](posts/07-care-package-patch/) | 0 | idea | The care package patch |
+| [November/07-care-package-patch](posts/November/07-care-package-patch/) | 0 | idea | The care package patch |
 | [28-morning](posts/28-morning/) | 4 | draft | Post 28-morning |
 | [29-series](posts/29-series/) | 7 | draft | Post 29-series |
 | [30-evening](posts/30-evening/) | 2 | draft | Post 30-evening |

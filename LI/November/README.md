@@ -4,6 +4,7 @@ Posts queued to go live this month. No live link yet.
 
 | Folder | Notes |
 |--------|-------|
+| 07-care-package-patch | The care package patch |
 | 05-vladislav-driver | Vladislav — the driver who doesn't panic |
 | 14-gas-humvee | Gas / Humvee axle |
 | 18-ivan-green-hair | Ivan / green hair / Danube |
