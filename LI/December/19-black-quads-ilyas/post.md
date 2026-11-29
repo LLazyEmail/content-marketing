@@ -1,6 +1,7 @@
 ---
 title: "Black quads / Eyeless"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, brotherhood, leadership]
 ---
 

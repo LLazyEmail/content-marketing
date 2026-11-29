@@ -15,6 +15,7 @@ When the post actually goes live, move the folder into `archive/<Month>/`, set `
 | 3 | November/05-vladislav-driver/ | Vladislav — the driver who doesn't panic |
 | 4 | November/14-gas-humvee/ | Gas / Humvee axle |
 | 5 | November/18-ivan-green-hair/ | Ivan / green hair / Danube |
+| 6 | December/19-black-quads-ilyas/ | Black Kvas / Eyeless |
 
 ## How to mark a post as scheduled
 
