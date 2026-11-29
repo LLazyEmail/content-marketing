@@ -17,6 +17,7 @@ When the post actually goes live, move the folder into `archive/<Month>/`, set `
 | 5 | November/18-ivan-green-hair/ | Ivan / green hair / Danube |
 | 6 | December/19-black-quads-ilyas/ | Black Kvas / Eyeless |
 | 7 | November/07-care-package-patch/ | The care package patch |
+| 8 | November/001/ | Post 001 |
 
 ## How to mark a post as scheduled
 
