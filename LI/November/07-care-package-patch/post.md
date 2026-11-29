@@ -1,6 +1,7 @@
 ---
 title: "The care package patch"
-status: idea
+status: scheduled
+live_url:
 tags: [ukraine, logistics, solidarity]
 ---
 
