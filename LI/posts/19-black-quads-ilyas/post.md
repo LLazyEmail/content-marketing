@@ -1,20 +1,22 @@
 ---
-title: "Black quads / Ilyas"
+title: "Black quads / Eyeless"
 status: draft
 tags: [ukraine, brotherhood, leadership]
 ---
 
-# Black quads / Ilyas
+# Black quads / Eyeless
 
-Commanding a unit I built from scratch is like watching someone else drive my car. The road is mined. Every scratch on the paint hits me directly in the chest.
+His call sign is Eyeless. Not Illya.
 
-It takes self-awareness to admit when a dynamic gets messy. I brought him up. I trained him. I handed him the keys to something I poured my life into building. Then I tried to test him the way senior guys often do. I pushed buttons. I tested stress limits. When I care about a unit's survival, it is hard not to hold the standard high, even if it causes a crack in the relationship.
+I trained him to be my replacement. I built the processes from the ground. Then I gave them away. All of them. The unit, the routines, the way things run. I handed that to him.
 
-The nickname "black quads" sounds like we are just kicking back drinking Guinness together. That is dark comedy against the reality of what we went through.
+I know it is hard for him to command this unit. Command is heavy. He carries it now.
 
-Tension happens. Responsibility shifts. Ego, stress, and frontline pressure collide. But I still hold a place in my heart for him. He is successfully keeping that machine running day and night. That says everything. I built the foundation. He is keeping the engine running. That is a legacy we both share.
+I also know he can just call me. Ask for advice. Together we will find a solution. That door stays open.
 
-Give it time. When the dust settles from the immediate stress of command, guys who broke bread and built units together usually find their way back to the same frequency. Good luck to Ilyas holding down the fort. 🤝🇺🇦
+We have some bad water between us. It is not clean. I will not pretend it is.
+
+On this photo we are drinking kvas. Everybody thinks it is black beer. It is not. We are not allowed to drink beer in the army. Kvas is what we had. Dark, cold, and legal.
 
 ## Images
 
