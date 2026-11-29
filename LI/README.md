@@ -1,42 +1,66 @@
 # LI — LinkedIn Content Machine
 
-Simple navigation. Open what you need.
+How the machine works, in plain terms.
 
-## Start here
+## The idea
 
-- **[planning/next.md](planning/next.md)** — what to work on right now
-- **[planning/queue.md](planning/queue.md)** — ordered list of posts
-- **[planning/status-tracker.md](planning/status-tracker.md)** — status of every post
-- **[posts/](posts/)** — one folder per post (text + images)
+Every LinkedIn post lives in its own folder. The folder moves as the post moves through the pipeline. You always know where a post is by where the folder sits.
 
-## Images
+## Pipeline
 
-- **[images/](images/)** — big image dump
-- **[images/INDEX.md](images/INDEX.md)** — full list of images
-- **[images/A -/README.md](images/A%20-/README.md)** — previews for A -
-- **[images/B -/README.md](images/B%20-/README.md)** — previews for B -
+```
+images/ (dump)  →  posts/ (active work)  →  <Month>/ (scheduled)  →  archive/<Month>/ (published)
+```
+
+| Stage | Folder | Status | What it means |
+|-------|--------|--------|----------------|
+| Raw photos | `images/` | — | Unsorted dump. Pick from here. |
+| Active work | `posts/` | draft / idea / ready | Still writing or polishing. |
+| Queued | `<Month>/` (e.g. `November/`) | scheduled | In the scheduler. No live link yet. |
+| Done | `archive/<Month>/` | published | Live on LinkedIn. Has a link. |
+
+## Where to look
+
+- **What am I working on?** → `posts/`
+- **What is queued this month?** → `November/` (or the current month folder)
+- **What already went live?** → `archive/November/`
+- **Live links** → `published.md`
+- **Queued list** → `scheduled.md`
+
+## One post folder
+
+```
+<folder>/
+  post.md      # text + frontmatter
+  images/      # photos for this post
+  README.md    # optional preview
+```
+
+Frontmatter:
+
+```yaml
+status: draft | scheduled | published
+live_url:    # empty until published
+```
+
+## Rules that keep this working
+
+1. One post = one folder. Never combine posts in one file.
+2. Images for a post live in that post's `images/` folder.
+3. When a post is scheduled, move the folder into the month folder and add a row to `scheduled.md`.
+4. When a post goes live, move the folder into `archive/<Month>/`, set the live link, and add a row to `published.md`.
+5. Do not leave published or scheduled posts inside `posts/`. That folder is only for active work.
+6. Never delete content. Move it.
 
 ## Guides
 
-- **[guides/image-checklist.md](guides/image-checklist.md)** — how to pick images
-- **[image-tips.md](image-tips.md)** — practical tips
-- **[image-pairing.md](image-pairing.md)** — pairing images with posts
-- **[publish-notes.md](publish-notes.md)** — what to do when ready to publish
-- **[hashtags-guide.md](hashtags-guide.md)** — hashtag ideas
-- **[cta-examples.md](cta-examples.md)** — call-to-action examples
+- [guides/skill-mark-published.md](guides/skill-mark-published.md) — mark as scheduled or published
+- [guides/skill-move-processed-posts.md](guides/skill-move-processed-posts.md) — move processed posts into month / archive
+- [guides/skill-rewrite-first-person.md](guides/skill-rewrite-first-person.md) — rewrite in first person
+- [guides/single-post-organization.md](guides/single-post-organization.md) — folder layout rule
 
-## Planning & tracking
+## Planning
 
-- **[planning/](planning/)** — next, queue, status-tracker, calendar, weekly focus
-- **[published.md](published.md)** — live post links
-- **[weekly-focus.md](weekly-focus.md)** — this week’s priorities
-- **[attack-plan.md](attack-plan.md)** — next 3 posts to finish
-
-## Source material (do not delete)
-
-- `folder A.md`, `folder b.md`, `folder-A1.md` — original drafts
-- `drafts/` and `ready/` — earlier extracted versions
-
----
-
-**Rule:** One post folder at a time. Finish text + images, then publish. Originals stay.
+- [planning/next.md](planning/next.md) — what to work on right now
+- [planning/queue.md](planning/queue.md) — ordered list of posts
+- [attack-plan.md](attack-plan.md) — next 3 posts to finish
