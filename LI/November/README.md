@@ -10,6 +10,7 @@ Posts queued to go live this month. No live link yet.
 | 14-gas-humvee | Gas / Humvee axle |
 | 18-ivan-green-hair | Ivan / green hair / Danube |
 | 25-river-ridge-short | River ridge (short) |
+| 26-house-short | The house (short version) |
 | 27-patch-short | The patch (short) |
 
 | 28-signed-flag | The signed flag |
