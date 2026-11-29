@@ -1,6 +1,7 @@
 ---
 title: "The house (short version)"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, survival]
 ---
 
@@ -12,7 +13,7 @@ For a few days, it almost felt like a home. We slept upstairs and used whatever 
 
 Then three KAB strikes landed nearby.
 
-A shell tore through the window and blew out part of the wall. My first thought was the guy cooking in the kitchen. I ran to check on him. He was alive and unhurt—just badly shaken by how close it had been.
+One shell flew through the window. The blast broke the wall on the other side of the house. My first thought was the guy cooking in the kitchen. I ran to check on him. He was alive and unhurt—just badly shaken by how close it had been.
 
 After that, we moved underground for good. Sleeping in a dirt shelter suddenly seemed like a fair trade for being below ground.
 
