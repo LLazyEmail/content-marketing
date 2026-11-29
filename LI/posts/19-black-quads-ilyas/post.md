@@ -4,9 +4,9 @@ status: draft
 tags: [ukraine, brotherhood, leadership]
 ---
 
-# Black quads / Eyeless
+# Black Kvas / Eyeless
 
-His call sign is Eyeless. Not Illya.
+His call sign is Eyeless. 
 
 I trained him to be my replacement. I built the processes from the ground. Then I gave them away. All of them. The unit, the routines, the way things run. I handed that to him.
 
