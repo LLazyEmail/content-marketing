@@ -28,7 +28,7 @@ Turns out, that's a much harder question to answer than putting a flag in your b
 
 ## Here is Post #30, keeping the same sharp, unsentimental voice while honoring the weight of what happened to your teammate:
 
-Corporate LinkedIn loves a "resilience" story—usually about someone surviving a tough Q3 or pivoting a SaaS product. Try twenty-plus surgeries and a year bouncing between hospitals.
+
 
 I finally made it to the city where my second-in-command was recovering after getting badly wounded. It took real effort just to get there, and it was tough seeing him like that. We grabbed a beer, caught up like no time had passed, and laughed about the chaos we used to work through. Under an oversized t-shirt, you could barely tell he’s an amputee now.
 
@@ -44,7 +44,6 @@ I’m staying patient while his mind catches up with his body. Because here’s 
 
 ## Here is Post #31, maintaining the exact same dry, unsentimental, and grounded rhythm:
 
-Nothing says "executive off-site" quite like weaving a rented e-scooter through a western Ukrainian city between hospital visits for wounded teammates.
 
 On my way across the country to see the guys, logistics landed me in Rivne for a day. I spent a few hours walking around old historical buildings, looking into how the underground independence movement operated here a hundred years ago—back when people were fighting just for Ukraine to be recognized as its own nation.
 
@@ -58,11 +57,11 @@ Turns out, the best way to understand where a country is going is to take a scoo
 
 ## Here is Post #32, keeping the same sharp, unsentimental, and grounded voice while honoring Victor and "Father":
 
-Corporate LinkedIn loves throwing around words like "foundational talent" and "long-term retention." Usually, that means someone survived three reorganizations and got a branded mug.
 
-In my first infantry company, our actual foundation came down to two men.
 
-First is Victor—an original "Cyborg" who defended Donetsk Airport back when most people still thought this war was someone else's problem. He has years of service behind him. Today, his body can't take combat anymore, so he’s cooking for the unit. Honestly, it makes no sense why men like him aren't demobilized so they can finally go home and enjoy life with their families. He gave everything he could, yet broken laws keep him stuck in uniform while plenty of others are still hiding.
+In my first infantry company, people that serving long time in army becoming the foundation of the units.
+
+Left is Victor—one of the original "Cyborgs" who defended Donetsk Airport back when most people still thought this war was someone else's problem. He has years of service behind him. Today, his body can't take combat anymore, so he’s cooking for the unit. Honestly, it makes no sense why men like him aren't demobilized so they can finally go home and enjoy life with their families. He gave everything he could, yet broken laws keep him stuck in uniform while plenty of others are still hiding.
 
 The second was a man whose call sign was "Father."
 
@@ -76,7 +75,7 @@ Rest in peace, Father. Thank you for your service.
 
 ## Here is Post #33, keeping the exact same dry, sharp, and unsentimental rhythm:
 
-Corporate LinkedIn calls it "burnout" when someone answers Slack messages past 6 PM and needs a wellness stipend. In the army, burnout means severe brain damage that doesn't even count as an official wound on paper.
+Lemme tell you about burnout a little bit. In the army, burnout means severe brain damage that doesn't even count as an official wound on paper.
 
 I finally caught up with my engineer—a full year after he went AWOL. And honestly? I’m completely fine with his decision.
 
@@ -92,8 +91,8 @@ He’s the last surviving engineer from our brigade who started two and a half y
 
 ## Here is Post #34, keeping the exact same sharp, dry, and grounded voice:
 
-Corporate LinkedIn loves lecturing people about "work-life balance" and "disconnecting on PTO." Try taking leave when two or three days disappear just commuting out of the war zone to reach your family.
 
+Work-life-balance? Noooope, this luxury is not for us.
 I spent some more time moving through Kharkiv, watching how the city’s landscape keeps shifting, and managed to grab a genuinely great beer at a downtown bar. Getting a break feels good, until you realize how fast the clock runs out.
 
 When you finally make it home, you aren't exactly lounging by a pool. Things break while you're gone, and you can't fix a house over a phone call—so half your "vacation" turns into catching up on repairs and life maintenance before heading straight back.
@@ -103,8 +102,6 @@ Life keeps moving whether you're there for it or not. Funny how easy that is to 
 ---
 
 ## Here is Post #35, keeping the exact same sharp, dry, and grounded voice:
-
-Corporate LinkedIn loves bragging about "alumni networks" and "staying connected across regions." Usually, that means a dry catch-up call over lukewarm coffee.
 
 Back when I had to get out of Kharkiv, I ended up living in a shelter in Chernivtsi with a bunch of young people who were also away from their families. Shared chaos builds a tight bond fast. Since then, a few of those guys and girls moved back to Kharkiv—and two of them even ended up becoming a couple.
 
@@ -118,7 +115,6 @@ Consider this my official shout-out to original Kentucky bourbon—and to old sh
 
 ## Here is Post #36, keeping the exact same sharp, dry, and grounded voice:
 
-Corporate LinkedIn calls it a "smooth leadership handoff" when two managers share a Google Doc before someone goes on PTO. In the army, a handoff means the roads are mined, your own transport can't get through, and another battalion has to haul your replacement in.
 
 Sergey and I hadn't seen each other in a long time. One of the last times we crossed paths in person was when he came in to relieve me on position. He went in, I pulled out—and on the way back, two night FPV drones tried to kill us.
 
@@ -132,7 +128,7 @@ Not everyone you start with stays in touch, and plenty don't make it this far. S
 
 ## Here is Post #37, keeping the exact same sharp, dry, and grounded voice:
 
-Corporate LinkedIn loves posting "behind-the-scenes" photos of late-night hackathons—usually involving ergonomic chairs, artisanal snacks, and someone wearing a branded fleece.
+
 
 Here is my version of a casual Friday: crammed into a tiny storage closet after a twelve-hour shift, finally stripping off the heavy gear to get comfortable in the summer heat.
 
