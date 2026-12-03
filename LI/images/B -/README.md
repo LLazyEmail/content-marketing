@@ -10,14 +10,6 @@ Images are shown at a smaller display size (300px) for faster page loading. Clic
 
 <img src="009/FB_IMG_1775058124519.jpg" width="300" alt="FB_IMG_1775058124519.jpg">
 
-## 010
-
-<img src="010/FB_IMG_1781346471578.jpg" width="300" alt="FB_IMG_1781346471578.jpg">
-
-## 011
-
-<img src="011/IMG_20260512_172606_414.jpg" width="300" alt="IMG_20260512_172606_414.jpg">
-
 
 ## 014
 

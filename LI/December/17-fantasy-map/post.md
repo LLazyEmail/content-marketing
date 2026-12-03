@@ -1,6 +1,7 @@
 ---
 title: "Land of blessing / fantasy map"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, reflection]
 ---
 
