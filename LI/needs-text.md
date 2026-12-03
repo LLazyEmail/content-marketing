@@ -3,21 +3,12 @@
 Active posts in `posts/` that do not have a proper story yet.
 Use this list so you do not have to open every folder.
 
+Converted from [issue #191](https://github.com/LLazyEmail/content-marketing/issues/191). The issue is closed; this file is the source of truth.
+
 A post is on this list when the body is a stub (`Story to be written`) or has fewer than 40 words.
 
 | Folder | Images | Status | Title |
 |--------|--------|--------|-------|
-| [November/07-care-package-patch](posts/November/07-care-package-patch/) | 0 | idea | The care package patch |
-| [28-signed-flag](posts/28-signed-flag/) | 4 | draft | Post 28-signed-flag |
-| [29-kharkiv-nine-months](posts/29-kharkiv-nine-months/) | 7 | draft | Post 29-kharkiv-nine-months |
-| [30-second-in-command](posts/30-second-in-command/) | 2 | draft | Post 30-second-in-command |
-| [31-rivne-scooter](posts/31-rivne-scooter/) | 4 | draft | Post 31-rivne-scooter |
-| [32-victor-and-father](posts/32-victor-and-father/) | 1 | draft | Post 32-victor-and-father |
-| [33-burnout-engineer](posts/33-burnout-engineer/) | 1 | draft | Post 33-burnout-engineer |
-| [34-work-life-balance](posts/34-work-life-balance/) | 3 | draft | Post 34-work-life-balance |
-| [35-kentucky-bourbon](posts/35-kentucky-bourbon/) | 1 | draft | Post 35-kentucky-bourbon |
-| [36-sergey](posts/36-sergey/) | 1 | draft | Post 36-sergey |
-| [37-casual-friday](posts/37-casual-friday/) | 2 | draft | Post 37-casual-friday |
 | [38-d4](posts/38-d4/) | 1 | draft | Post 38-d4 |
 | [39-d5](posts/39-d5/) | 1 | draft | Post 39-d5 |
 | [40-d6](posts/40-d6/) | 1 | draft | Post 40-d6 |
@@ -53,7 +44,7 @@ A post is on this list when the body is a stub (`Story to be written`) or has fe
 | [70-f5](posts/70-f5/) | 2 | draft | Post 70-f5 |
 | [71-f6](posts/71-f6/) | 4 | draft | Post 71-f6 |
 
-**Total: 45 posts need text.**
+**Total: 34 posts need text.**
 
 ## How to attack
 
