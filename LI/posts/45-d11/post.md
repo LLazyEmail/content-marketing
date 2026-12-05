@@ -1,12 +1,18 @@
 ---
-title: "Post 45-d11"
+title: "Custom mine / froggy"
 status: draft
-tags: []
+tags: [ukraine, mines, drones]
 ---
 
-# Post 45-d11
+This custom “mine” became very popular in my unit.
 
-(Story to be written.)
+It is an updated “froggy” modified for Mavics. Basically a lighter version.
+
+Someone dropped one on the path we used every day. An officer told us to find the active head and shoot it. Good thing we ignored that order and called the professionals instead.
+
+That same day we dropped two or three more “frogs” for friends nearby. One of them blocked their way out of a foxhole. They just waited until it detonated.
+
+That was only the beginning of the story. I made it out alive. Not everyone in the crew did. It was the first time I was actually commanding a post.
 
 ## Images
 

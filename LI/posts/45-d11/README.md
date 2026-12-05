@@ -5,11 +5,12 @@ Images are shown at a smaller display size (300px) for faster page loading. Clic
 <img src="images/IMG_20260808_040331_927.jpg" width="300" alt="IMG_20260808_040331_927.jpg">
 
 
-This custom "maine" become very "popular" in my unit.
+This custom ”mine” became very popular in my unit.
 
-it's an updated "froggy" that was modified for mavics. so it's actually lightweight version.
-it was dropped on a way that we used each day. An officer told us - that we need to find her active head and shoot it. But great that we didnt hear his order and called to professionals.
+It is an updated “froggy” modified for Mavics. Basically a lighter version.
 
-during this day about 2-3 "frogs" we dropped to our friends nearby. one of it actually "shut" their way out from the foxhole so they just waited when it will detonate.
+Someone dropped one on the path we used every day. An officer told us to find the active head and shoot it. Good thing we ignored that order and called the professionals instead.
 
-it was only begining for that story, i made out alive, but not with the whole crew. it was the first time i was actually a commander of a post.
+That same day we dropped two or three more “frogs” for friends nearby. One of them blocked their way out of a foxhole. They just waited until it detonated.
+
+That was only the beginning of the story. I made it out alive. Not everyone in the crew did. It was the first time I was actually commanding a post.
