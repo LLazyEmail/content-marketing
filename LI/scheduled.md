@@ -23,6 +23,7 @@ When the post actually goes live, move the folder into `archive/<Month>/`, set `
 | 11 | November/32-victor-and-father/ | Victor and Father |
 | 12 | November/26-house-short/ | The house (short version) |
 | 13 | December/17-fantasy-map/ | Land of blessing / fantasy map |
+| 14 | December/36-sergey/ | Sergey |
 
 ## How to mark a post as scheduled
 
