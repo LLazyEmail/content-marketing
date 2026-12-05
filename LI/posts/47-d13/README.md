@@ -6,13 +6,20 @@ Images are shown at a smaller display size (300px) for faster page loading. Clic
 <img src="images/IMG_20260802_135747_887.jpg" width="300" alt="IMG_20260802_135747_887.jpg">
 
 
-This is actually one of the greatest invetions that we made recently. Simple, smart. it fixes the problem.
-So we always need to cary packages. because we are huge and we have a lot of people to feed. not only our crew, but others as well.
+One of the best small inventions we came up with recently is simple and smart. It actually solves a real problem.
 
-with the current situation - we usually get about 150 kg of everything that is important to the frontline. you need to hide it, you need to order it, etc.
+We always have to carry packages. Our unit is big. We feed our own crew and a lot of other people too.
 
-and bread cant hold these challenges. bad quality, long road, etc. Instead, great people from Dnypro synagoga send us huuge boxes with Matza(from wiki: traditional, unleavened Jewish flatbread made simply from flour and water). I tested it myself, its very yummy and sustainable in our situation. So now everybody in an area of our batallion eating it.
+Right now we usually move about 150 kg of everything that matters on the front line. You have to hide it. You have to order it. All of that.
 
-We even have a rule: if didnt requested something - then we will deliver them gasoline and matsa.
+Regular bread does not survive the trip. Bad quality, long roads, heat, rain.
 
-small improvement, simple, affordable and growndbreaking - this is what i love
+Instead, great people from the Dnipro synagogue send us huge boxes of matza. (Matza is the traditional unleavened Jewish flatbread made from just flour and water.)
+
+I tried it myself. It is good. It holds up in our conditions.
+
+Now almost everyone in the battalion area is eating it.
+
+We even made a rule: if a unit does not request something specific, we deliver them gasoline and matza.
+
+Small improvement. Simple. Affordable. Actually useful. That is the kind of thing I like.

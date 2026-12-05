@@ -5,14 +5,16 @@ Images are shown at a smaller display size (300px) for faster page loading. Clic
 <img src="images/IMG_20260724_175705_798.jpg" width="300" alt="IMG_20260724_175705_798.jpg">
 
 
-I live in this tent for a few months before i get an order to shut my whole operation down.
-because if general will see how i sleep - he can ask some questions.
+I lived in this tent for a few months. Then I got an order to shut the whole thing down.
 
-it was a summer, and i get sick to sleep in a foxhole with a lot of experienced, but noizy man.
-so after the 3rd attempt i build it correctly and start gathering small wooden things in order to make some sort of floor.
+If a general saw how I was sleeping, he would start asking questions.
 
-this tent withold a few hard rains, and 0 trees felt at my tent(but it was pretty close).
+It was summer. I was tired of sleeping in a foxhole with a bunch of experienced but very noisy guys.
 
-then i moved into another hideout, but i never expand it as on this image. 
+After the third attempt I finally built it right. I started collecting small wooden pieces to make a proper floor.
 
-bTW, IT WAS GIFTED TO US BY EYES ON UKRAINE. NOW THIS TENT IS BACK TO MY ENGINEER SO HE CAN STORE HIS IMPORTANT THINGS.
+The tent handled a few hard rains. No trees fell on it, though one came pretty close.
+
+Later I moved to another hideout. I never expanded that one the way you see in the photo.
+
+By the way, Eyes on Ukraine gifted us this tent. Now it is back with my engineer so he can store his important gear.
