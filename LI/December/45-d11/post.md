@@ -1,6 +1,7 @@
 ---
 title: "Custom mine / froggy"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, mines, drones]
 ---
 

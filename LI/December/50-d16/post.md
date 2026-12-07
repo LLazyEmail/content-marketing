@@ -1,6 +1,7 @@
 ---
 title: "The tent"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, tent, life]
 ---
 

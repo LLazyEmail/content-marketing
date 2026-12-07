@@ -25,6 +25,8 @@ When the post actually goes live, move the folder into `archive/<Month>/`, set `
 | 13 | December/17-fantasy-map/ | Land of blessing / fantasy map |
 | 14 | December/36-sergey/ | Sergey |
 | 15 | December/47-d13/ | Matza and packages |
+| 16 | December/45-d11/ | Custom mine / froggy |
+| 17 | December/50-d16/ | The tent |
 
 ## How to mark a post as scheduled
 
