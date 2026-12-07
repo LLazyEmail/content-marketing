@@ -4,9 +4,12 @@ Images are shown at a smaller display size (300px) for faster page loading. Clic
 
 <img src="images/IMG_20260808_041341_931.jpg" width="300" alt="IMG_20260808_041341_931.jpg">
 
-I remember this image. it was the begining of the full-scale of invazion. most of the Kharkiv citizens kow where this place is. 
-so we have a skeletton of a cluster rocket in the middle of the road. it's a huge flea market nearby. And my underground pocker club where i spend a lof of weekends during the covid quarantine times.
+I remember this photo. It was the beginning of the full-scale invasion.
 
-still kharkiv get bombed a lot and the people suffering. while people with cash leave, a lot of people from the occupied territories that lost their homes pick a Kharkiv because the rent is cheaper. 
+Most people in Kharkiv know this place. There is a huge flea market nearby. And my old underground poker club, where I spent a lot of weekends during COVID.
 
-so this was in the beigning of full scale invansion, but it only getting worse, as our enemy start to using cheaper tools to make results that they want to accomplish
+A skeleton of a cluster rocket sits in the middle of the road.
+
+Kharkiv still gets bombed a lot. People are suffering. Those with cash leave. A lot of people from the occupied territories who lost their homes come here because the rent is cheaper.
+
+This was the start. It has only gotten worse. The enemy keeps finding cheaper tools to get the results they want.
