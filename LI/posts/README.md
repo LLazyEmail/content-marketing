@@ -1,24 +1,42 @@
-# Post Folders — Attack These
+# Post Folders — Active Work
 
-One folder = one post. Polish `post.md` and copy only the matching images into `images/`.
+One folder = one post. This is the active work area (`posts/`).
+
+Polish `post.md` and copy only the matching images into `images/`. When a post is ready to queue, move the whole folder into the current month folder and add a row to `../scheduled.md`.
+
+## Posts with full text (ready to finish / schedule)
 
 | Folder | Title | Status |
 |--------|-------|--------|
-| `01-bakhmut-road/` | Narrowing road into Bakhmut | draft text ready |
-| `02-river-ridge/` | River ridge / history | draft text ready |
-| `03-house-near-miss/` | House near-miss | draft text ready |
-| `04-50-states/` | Thank you to 50 States for Ukraine | ready text |
-| `05-vladislav-driver/` | Vladislav driver story | draft text ready |
-| `06-e-bikes/` | E-bikes experiment | stub |
-| `07-care-package-patch/` | Care package patch | stub |
-| `08-ilya-crimea/` | Ilya / Crimea | stub |
-| `09-yuri-luhansk/` | Yuri in Luhansk 2014 | stub |
-| `10-four-kings/` | The Four Kings | stub |
-| `11-yogurt-germany/` | Yogurt in Germany | stub |
-| `12-field-test/` | A field test | stub |
-| `13-3d-part/` | The 3D replacement part | stub |
-| `14-gas-humvee/` | Gas / Humvee axle | stub |
-| `15-rostislav/` | Rostislav / volunteer tech | stub |
-| `16-coffee-shop/` | Coffee shop story | stub |
+| `02-river-ridge/` | The river ridge | draft — text ready, images needed |
+| `03-house-blast/` | The house that almost took four of us | draft — text ready |
+| `04-50-states/` | Thank you to 50 States for Ukraine | ready — text done |
+| `16-coffee-shop/` | Coffee shop story | draft — text ready |
+| `20-motherland-monument/` | Motherland Monument / Kyiv trip | draft — text ready |
+| `21-eugene-under-bridge/` | Eugene / poker under the bridge | draft — text ready |
+| `22-jammed-lions/` | Jammed lions | draft — text ready |
+| `23-rivne-history/` | Rivne history | draft — text ready |
+| `24-physicist/` | Physicist / wounded veteran | draft — text ready |
+| `29-kharkiv-nine-months/` | Kharkiv, nine months later | draft — text ready, has images |
+| `31-rivne-scooter/` | Rivne scooter | draft — text ready, has images |
+| `33-burnout-engineer/` | Burnout and the engineer | draft — text ready, has images |
+| `34-work-life-balance/` | Work-life balance | draft — text ready, has images |
+| `35-kentucky-bourbon/` | Kentucky bourbon | draft — text ready, has images |
+| `37-casual-friday/` | Casual Friday | draft — text ready, has images |
 
-Open any folder and start. Original large files and the big image dump stay as the source library.
+## Stubs (story still to be written)
+
+These folders exist with images (or image previews) but `post.md` is still the placeholder "(Story to be written.)".
+
+- `38-d4/` through `44-d10/`
+- `46-d12/`, `48-d14/`, `49-d15/`, `51-d17/` through `54-d20/`
+- `55-uploaded/`
+- `56-e1/` through `71-f6/`
+
+## Notes
+
+- Scheduled posts live under `../December/` (or the current month) and are tracked in `../scheduled.md`.
+- Residual image folders for already-scheduled posts (45-d11, 47-d13, 50-d16) may still appear here until fully cleaned up.
+- Never leave scheduled or published posts inside `posts/`.
+
+Open any folder with text ready and finish the images, or start writing one of the stubs.
