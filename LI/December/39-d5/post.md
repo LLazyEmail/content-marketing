@@ -1,6 +1,7 @@
 ---
 title: "Cluster rocket in Kharkiv"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, kharkiv, invasion]
 ---
 

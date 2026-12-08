@@ -1,6 +1,7 @@
 ---
 title: "The car we needed"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, logistics, 50states]
 ---
 

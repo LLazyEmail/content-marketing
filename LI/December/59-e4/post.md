@@ -1,6 +1,7 @@
 ---
 title: "Sleeping in the trench"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, donetsk, life]
 ---
 

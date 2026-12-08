@@ -10,5 +10,8 @@ Posts queued to go live in December. No live link yet.
 | 47-d13 | Matza and packages |
 | 45-d11 | Custom mine / froggy |
 | 50-d16 | The tent |
+| 59-e4 | Sleeping in the trench |
+| 39-d5 | Cluster rocket in Kharkiv |
+| 69-f4 | The car we needed |
 
 When a post goes live, move its folder into `archive/December/` and update `published.md`.

@@ -27,6 +27,9 @@ When the post actually goes live, move the folder into `archive/<Month>/`, set `
 | 15 | December/47-d13/ | Matza and packages |
 | 16 | December/45-d11/ | Custom mine / froggy |
 | 17 | December/50-d16/ | The tent |
+| 18 | December/59-e4/ | Sleeping in the trench |
+| 19 | December/39-d5/ | Cluster rocket in Kharkiv |
+| 20 | December/69-f4/ | The car we needed |
 
 ## How to mark a post as scheduled
 
