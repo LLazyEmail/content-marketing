@@ -6,10 +6,10 @@ Images are shown at a smaller display size (300px) for faster page loading. Clic
 <img src="https://raw.githubusercontent.com/LLazyEmail/content-marketing/main/LI/posts/70-f5/images/IMG_20260908_124117_705.jpg" width="300" alt="IMG_20260908_124117_705.jpg">
 
 
-Well we love pets, anything that is alive is basically a new friend for you. it can be a dog, cat or even a struggling pig that run away from the owner and then run away from us.
+We love pets. Anything alive is basically a new friend. Dog, cat, or even a struggling pig that ran away from its owner and then ran away from us. Commitment issues, apparently.
 
-Its very fun how small puppies react to my smelly beg. I some some sousages inside, so their activily reasonable....
+Small puppies have strong opinions about my smelly bag. There are sausages inside, so their excitement is, scientifically speaking, justified.
 
-We lived in this house for more than a year, completely rebuilding the ruins of it. 0 windows, minus 2 doors, no floor. We made it livable for the more than a year. we wistand the last winter, which was harsh.
+We lived in this house for more than a year. Completely rebuilt the ruins of it. Zero windows. Minus two doors. No floor. We made it livable. We even survived the last winter, which was not kind.
 
-We were grow 3[ from that time and only solidified our position in our batalion. Still a lot of mistakes and the team going throught changes that shift everything. But we still working most the days each month.
+The team grew from three. We solidified our position in the battalion. Still plenty of mistakes. The crew is going through changes that shift everything. But we still work most of the days each month. Progress looks like that sometimes — sausages in a bag and a house that finally has a floor.

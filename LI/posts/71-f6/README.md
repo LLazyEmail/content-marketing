@@ -8,5 +8,8 @@ Images are shown at a smaller display size (300px) for faster page loading. Clic
 <img src="images/IMG_20260921_162007_626.jpg" width="300" alt="IMG_20260921_162007_626.jpg">
 
 
+I have never seen sunflower fields this big before. Proper walls of yellow.
 
-I never been able to remember seeing so big sunflowers fields before. Im not there now, so I dont know if all of those fields were harvested. But it becomes more dangerous during the summer for farmers being there. Walking a our dogs give me some sence of calmness after my night shifts 
+I am not there now, so I do not know if all of them got harvested. Summer makes it more dangerous for the farmers to be out there. The fields do not care about that. They just grow.
+
+Walking our dogs gives me some sense of calm after the night shifts. The dogs do not ask about the schedule. They just want to walk. Sometimes that is the whole plan.
