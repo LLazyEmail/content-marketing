@@ -1,6 +1,7 @@
 ---
 title: "Another selfie, apparently"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, selfie]
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Alex and the kayak"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, memorial]
 ---
 

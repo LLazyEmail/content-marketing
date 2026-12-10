@@ -1,6 +1,7 @@
 ---
 title: "Sunflowers and night shifts"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, sunflowers, dogs]
 ---
 

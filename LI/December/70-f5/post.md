@@ -1,6 +1,7 @@
 ---
 title: "Pets, puppies, and a ruined house"
-status: draft
+status: scheduled
+live_url:
 tags: [ukraine, pets, house]
 ---
 
