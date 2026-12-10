@@ -30,6 +30,10 @@ When the post actually goes live, move the folder into `archive/<Month>/`, set `
 | 18 | December/59-e4/ | Sleeping in the trench |
 | 19 | December/39-d5/ | Cluster rocket in Kharkiv |
 | 20 | December/69-f4/ | The car we needed |
+| 21 | December/63-e8/ | Another selfie, apparently |
+| 22 | December/66-f1/ | Alex and the kayak |
+| 23 | December/70-f5/ | Pets, puppies, and a ruined house |
+| 24 | December/71-f6/ | Sunflowers and night shifts |
 
 ## How to mark a post as scheduled
 

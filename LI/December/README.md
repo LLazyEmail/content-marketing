@@ -13,5 +13,9 @@ Posts queued to go live in December. No live link yet.
 | 59-e4 | Sleeping in the trench |
 | 39-d5 | Cluster rocket in Kharkiv |
 | 69-f4 | The car we needed |
+| 63-e8 | Another selfie, apparently |
+| 66-f1 | Alex and the kayak |
+| 70-f5 | Pets, puppies, and a ruined house |
+| 71-f6 | Sunflowers and night shifts |
 
 When a post goes live, move its folder into `archive/December/` and update `published.md`.
