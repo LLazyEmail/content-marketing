@@ -31,12 +31,15 @@ These folders exist with images (or image previews) but `post.md` is still the p
 - `38-d4/` through `44-d10/`
 - `46-d12/`, `48-d14/`, `49-d15/`, `51-d17/` through `54-d20/`
 - `55-uploaded/`
-- `56-e1/` through `71-f6/`
+- `56-e1/` through `62-e7/`
+- `64-e9/`, `65-e10/`, `67-f2/`, `68-f3/`
+- `72-e11/` through `78-e17/`
 
 ## Notes
 
 - Scheduled posts live under `../December/` (or the current month) and are tracked in `../scheduled.md`.
-- Residual image folders for already-scheduled posts (45-d11, 47-d13, 50-d16) may still appear here until fully cleaned up.
+- Residual image-only folders for already-scheduled posts (39-d5, 45-d11, 47-d13, 50-d16, 59-e4, 63-e8, 66-f1, 69-f4, 70-f5, 71-f6) may still appear here until fully cleaned up.
+- `26-house-short-kab/` has only an empty `images/` folder (no post.md yet).
 - Never leave scheduled or published posts inside `posts/`.
 
 Open any folder with text ready and finish the images, or start writing one of the stubs.
