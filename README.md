@@ -13,6 +13,7 @@ Central hub for planning, drafting, scheduling, and tracking content for LLazyEm
 - **[Series](series/)** — Multi-part articles (e.g. CLI tools, newsletters).
 - **[Repo series](articles/repo-series/README.md)** — One long "how it works" article per LLazyEmail repository. The index lists every article, its pull request and status, and the suggested publishing order.
 - **[Unprocessed](unprocessed-content/)** — Raw notes and ideas awaiting triage.
+- **[AGENTS.md](AGENTS.md)** — Guide for AI agents: repository map, LinkedIn pipeline, conventions, and how to verify changes.
 
 ## Proposed Folder Structure
 
