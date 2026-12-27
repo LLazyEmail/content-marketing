@@ -1,5 +1,5 @@
-# Uses the real auto-rebase composite action from documentation-actions.
-# See https://github.com/LLazyEmail/documentation-actions/tree/main/actions/auto-rebase
+# Uses the auto-rebase composite action from LLazyEmail/pr-rebase.
+# See https://github.com/LLazyEmail/pr-rebase/tree/main/actions/auto-rebase
 name: Auto-rebase open PRs
 
 on:
@@ -26,7 +26,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Attempt to update branches of open PRs
-        uses: LLazyEmail/documentation-actions/actions/auto-rebase@main
+        uses: LLazyEmail/pr-rebase/actions/auto-rebase@v1
         with:
           comment-on-update: true
           # Make PRs this run can't fix visible. A sweep that skips a conflicting
