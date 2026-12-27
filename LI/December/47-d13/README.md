@@ -2,8 +2,8 @@
 
 Images are shown at a smaller display size (300px) for faster page loading. Click any image to open the full version.
 
-<img src="images/IMG_20260802_135655_899.jpg" width="300" alt="IMG_20260802_135655_899.jpg">
-<img src="images/IMG_20260802_135747_887.jpg" width="300" alt="IMG_20260802_135747_887.jpg">
+<img src="../../posts/47-d13/images/IMG_20260802_135655_899.jpg" width="300" alt="IMG_20260802_135655_899.jpg">
+<img src="../../posts/47-d13/images/IMG_20260802_135747_887.jpg" width="300" alt="IMG_20260802_135747_887.jpg">
 
 
 One of the best small inventions we came up with recently is simple and smart. It actually solves a real problem.

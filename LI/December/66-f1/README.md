@@ -2,7 +2,7 @@
 
 Images are shown at a smaller display size (300px) for faster page loading. Click any image to open the full version.
 
-<img src="images/IMG-20250914-WA0018.jpg" width="300" alt="IMG-20250914-WA0018.jpg">
+<img src="../../posts/66-f1/images/IMG-20250914-WA0018.jpg" width="300" alt="IMG-20250914-WA0018.jpg">
 
 
 This was one of the last photos of Alex. It is used in his memorial now. Shot about a year ago.

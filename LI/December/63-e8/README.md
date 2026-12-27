@@ -2,7 +2,7 @@
 
 Images are shown at a smaller display size (300px) for faster page loading. Click any image to open the full version.
 
-<img src="images/IMG_20260707_095554_050.jpg" width="300" alt="IMG_20260707_095554_050.jpg">
+<img src="../../posts/63-e8/images/IMG_20260707_095554_050.jpg" width="300" alt="IMG_20260707_095554_050.jpg">
 
 
 Yes, I take a lot of selfies. This one was at least fun.

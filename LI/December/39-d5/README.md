@@ -2,7 +2,7 @@
 
 Images are shown at a smaller display size (300px) for faster page loading. Click any image to open the full version.
 
-<img src="images/IMG_20260808_041341_931.jpg" width="300" alt="IMG_20260808_041341_931.jpg">
+<img src="../../posts/39-d5/images/IMG_20260808_041341_931.jpg" width="300" alt="IMG_20260808_041341_931.jpg">
 
 I remember this photo. It was the beginning of the full-scale invasion.
 
