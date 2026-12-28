@@ -20,9 +20,9 @@ Here is the output of one command on the repository's own demo:
 
 ```text
 $ npx template-runtime-display inspect examples/inspect-demo.mjs --out report.html
-weekly-digest: failed (6 parts, 993 chars)
+weekly-digest: failed (6 parts, 1132 chars)
   head ok 447 chars 0ms
-  main ok 273 chars 0ms
+  main ok 412 chars 0ms
   highlights ok 64 chars 0ms
   promo error 0 chars 0ms TypeError: Cannot read properties of undefined (reading 'toUpperCase')
   note ok 26 chars 0ms
@@ -36,7 +36,7 @@ That is the whole pitch of [template-runtime-display](https://github.com/LLazyEm
 
 ## What it is, and why it exists
 
-The package is published to GitHub Packages as `@llazyemail/template-runtime-display`, version 1.2.1 at the time of writing. It needs Node.js 24 or newer. It sits in a small stack of LLazyEmail packages:
+The package is published to GitHub Packages as `@llazyemail/template-runtime-display`, version 1.3.0 at the time of writing (29 December 2026). It needs Node.js 24 or newer. It sits in a small stack of LLazyEmail packages:
 
 - [render-template](https://github.com/LLazyEmail/render-template) is the bottom layer. It runs named parts, records a trace row per part, and composes them into a string.
 - **template-runtime-display**, this one, adds a ready-made email shell (head, main, footer and body), the inspector, the CLI and the quality checks.
@@ -50,7 +50,7 @@ The repository answers both questions. The runtime and inspector answer the firs
 
 The first commit is dated 30 September 2026, and the commit after `Initial commit` is literally `moving files here`. The early code arrived in a folder named `deepseek/` with double extensions such as `*.ts.ts`. [#17](https://github.com/LLazyEmail/template-runtime-display/pull/17) "Moves `deepseek/*.ts.ts` into `src` with a single `.ts` extension and deletes the scratch folder."
 
-From there, the 172 commits on `main` fall into three phases.
+From there, the 247 commits on `main` fall into four phases.
 
 **Extract the core (3 to 8 October).** The renderer was originally local. [#19](https://github.com/LLazyEmail/template-runtime-display/pull/19) explains the move: "The shared renderer now lives in `@llazyemail/render-template`." Over the next PRs ([#20](https://github.com/LLazyEmail/template-runtime-display/pull/20), [#22](https://github.com/LLazyEmail/template-runtime-display/pull/22), [#28](https://github.com/LLazyEmail/template-runtime-display/pull/28), [#29](https://github.com/LLazyEmail/template-runtime-display/pull/29)) the local copies were deleted, and this package became a consumer of render-template. Releases 0.5.0 to 0.9.1 shipped in that window.
 
@@ -58,16 +58,20 @@ From there, the 172 commits on `main` fall into three phases.
 
 **See and check (23 October to 10 November).** [#48](https://github.com/LLazyEmail/template-runtime-display/pull/48) added the live inspector and the CLI. [#49](https://github.com/LLazyEmail/template-runtime-display/pull/49) added size and plain-text checks. [#52](https://github.com/LLazyEmail/template-runtime-display/pull/52) added the linter, [#55](https://github.com/LLazyEmail/template-runtime-display/pull/55) the dark-mode contrast rule, [#73](https://github.com/LLazyEmail/template-runtime-display/pull/73) `qualityReport`, and [#75](https://github.com/LLazyEmail/template-runtime-display/pull/75) findings in the inspector and `inspect --fail-on`. Releases 1.1.1, 1.1.2 and 1.2.1 came out of this phase. The last two PRs, #73 and #75, landed after 1.2.1.
 
+**Release, harden and finish the rules (16 November to 29 December).** The two loose ends from November were closed the next day. [#78](https://github.com/LLazyEmail/template-runtime-display/pull/78) corrected the README's dependency list and dropped `markup-generator` from `dependencies`, and [#82](https://github.com/LLazyEmail/template-runtime-display/pull/82) switched `@llazyemail/render-template` from the git pin to the published `^0.3.0` package. [#84](https://github.com/LLazyEmail/template-runtime-display/pull/84) added a Changesets release flow on 29 November. December brought documentation and edge-case tests: [#90](https://github.com/LLazyEmail/template-runtime-display/pull/90) and [#91](https://github.com/LLazyEmail/template-runtime-display/pull/91) on 19 December, then [#93](https://github.com/LLazyEmail/template-runtime-display/pull/93), [#94](https://github.com/LLazyEmail/template-runtime-display/pull/94) and [#95](https://github.com/LLazyEmail/template-runtime-display/pull/95) on 21 December. #91 fixed quality checks that matched the wrong property or attribute, and shipped as 1.2.2.
+
+The release loop then hit a snag. `changesets.yml` dispatched `publish.yml` with the package-name ref instead of the `v<version>` tag, so 1.2.2 and 1.2.3 were tagged but never reached GitHub Packages. [#102](https://github.com/LLazyEmail/template-runtime-display/pull/102) fixed the dispatch and repaired bot changesets, and 1.2.4 was published. [#104](https://github.com/LLazyEmail/template-runtime-display/pull/104) added the shared auto-rebase workflow. On 28 December three feature PRs landed: [#100](https://github.com/LLazyEmail/template-runtime-display/pull/100) wrapped the shell's call-to-action button in a table so Outlook keeps its padding (1.2.5), [#99](https://github.com/LLazyEmail/template-runtime-display/pull/99) added the remaining lint rules, and [#101](https://github.com/LLazyEmail/template-runtime-display/pull/101) added a release corpus of realistic letters. Version 1.3.0 was released on 29 December at 00:14 Kyiv time.
+
 ## Architecture
 
-The source tree is small and split by responsibility. The largest files are `src/inspect/inspect.ts` (307 lines), `src/quality/text.ts` (262) and `src/cli/server.ts` (202). Everything under `src/` is about 2,800 lines of TypeScript.
+The source tree is small and split by responsibility. The largest files are `src/inspect/inspect.ts` (307 lines), `src/quality/text.ts` (262) and `src/quality/lint.ts` (221). Everything under `src/` is 3,107 lines of TypeScript.
 
 ```text
 src/
   runtime/     renderEmail, explain, RenderResult, DisplayError
   templates/   head, main, footer, body, content, document, xhtmlDocument, email shell
   inspect/     inspect() HTML report, diffRenders, JSON trace, findings, dark/light scheme
-  quality/     measureSize, toText, lintEmail, darkModeContrast, qualityReport
+  quality/     measureSize, toText, lintEmail, darkModeContrast, extraRules, qualityReport
   cli/         args, dev server, child-process worker, inspect command
   utils/       escapeHtml, openTag, pickDefined
 ```
@@ -151,10 +155,27 @@ The `/quality` subpath holds the checks that answer "will it break in the inbox?
 - **`measureSize(result)`** counts UTF-8 bytes against Gmail's clipping point. `src/quality/size.ts` sets `CLIP_BYTES = 102 * 1024` and `NEAR_BYTES = 80 * 1024`, and returns `clipRisk` as `'ok'`, `'near'` or `'over'`. It also reports which parts fall after the clip and warns when the unsubscribe link would be hidden by it.
 - **`toText(html)`** produces the `text/plain` alternative: "headings → uppercase, lists → `- item`, links → `label (url)`, entities decoded, preheader kept, styles/scripts dropped, wrap at 78 columns".
 - **`lintEmail(result)`** runs client-compatibility rules: `no-flex-grid-layout`, `no-external-stylesheet`, `no-script-or-form`, `img-needs-alt-and-size`, `link-hygiene`, `html-lang-and-title` and `unsubscribe-present`. "Every finding carries partId when the markup is in a part, plus message, fix, clients and a short excerpt."
-- **`darkModeContrast`** "scans inline style attributes for color/background pairs, computes the WCAG contrast ratio, and reports pairs below 4.5:1".
+- **`darkModeContrast`** parses inline `color` / `background(-color)` pairs and flags "combinations that fall below WCAG AA (4.5:1)". Since 1.2.2 a property only matches at the start of a declaration, so `background-color` is no longer read as the text `color`.
+- **The remaining rules**, in `src/quality/extraRules.ts` and wired into the built-in set in 1.3.0: `preheader-length` (preview text under 40 or over 110 characters), `no-svg-background`, `button-needs-table`, `style-in-head-only` and `dark-mode-images`. The last one is an info-level prompt for PNG and SVG images; it does not measure pixels. `lintEmail(result, { off })` can switch named rules off.
 - **`qualityReport(result)`** bundles findings, size and text. `renderEmail(..., { check: true })` attaches it as `result.quality`.
 
 `inspect --fail-on error|warn` turns findings into a failing exit code, if you ask for it.
+
+### Step 8: check realistic letters before a release
+
+1.3.0 added a release corpus in `corpus/`. `corpus/README.md` describes it as "a small set of realistic letters that the core must still render before a release": `weekly` (a marketing letter), `receipt` (a transactional order table), `postmark` (a Postmark-style letter built with `xhtmlDocument`), `lit` (Lit server-side output after a local adapter turned it into a string) and `broken` (a part that throws, which `collect` must keep from hiding the rest).
+
+```text
+$ npm run corpus
+weekly: ok=true parts=5
+receipt: ok=true parts=4
+postmark: ok=true parts=1
+lit: ok=true parts=1
+broken: ok=false parts=6
+wrote 5 letters to corpus/out
+```
+
+`npm run corpus` writes `corpus/out/*.html` and a quality JSON per letter, and `test/corpus.test.ts` fails the build if a letter breaks. The `Release corpus` workflow uploads `corpus/out` as an artifact on every pull request, so the HTML can be opened before anything is published.
 
 ## Real examples from the history
 
@@ -165,6 +186,10 @@ The `/quality` subpath holds the checks that answer "will it break in the inbox?
 ### Lit and the string contract
 
 [#32](https://github.com/LLazyEmail/template-runtime-display/pull/32) and [#33](https://github.com/LLazyEmail/template-runtime-display/pull/33) are documentation-only, and they exist because of a real failure mode. Parts must return strings. A Lit `TemplateResult` is an object, so dropping one into a part produces garbage or an error. The README now says: "Do not try to put Lit templates directly into a part `render` function — that is a known source of runtime errors." Consumers that still use Lit server-side rendering, such as the `_playing_with_lit` repository, keep a small adapter that converts Lit output to a string first.
+
+### A regex that CodeQL did not trust
+
+The new `preheader-length` rule stripped tags from the hidden preheader with `.replace(/<[^>]+>/g, '')`. CodeQL alert [#16](https://github.com/LLazyEmail/template-runtime-display/security/code-scanning/16), `js/incomplete-multi-character-sanitization`, flagged it on the #99 branch: "This string may still contain <script". A single regex pass can leave a tag behind when the input is crafted, for example `<scr<script>ipt>`. The fix, commit `aaa559a`, swapped the regex for `stripTags`, a character scan that removes the same spans ("from a `<` through the next `>`, when at least one character sits between them") and added tests so coverage stayed at 100%. The alert's instance on the pull request is marked fixed. It is a small reminder that even a linter that only measures text should not lean on a one-pass tag regex.
 
 ### A proposal that became a checklist
 
@@ -180,19 +205,23 @@ Two decisions in the late PRs protect existing users. [#73](https://github.com/L
 
 **No escaping by default.** "Strings you pass are interpolated as HTML." `escapeHtml` is exported, but the shell does not call it. Template authors often want inline HTML in `bodyText`, so the library leaves the choice to the caller and the README says so plainly. The trade-off is that forgetting to escape user data is on you. The toolkit plan says the linter should "*report* unescaped `<` and `&` in text positions rather than fixing them".
 
-**Regex and tokenizers, not a DOM.** The constraints section of the toolkit doc is explicit: "HTML is scanned with small tokenizers and regexes over the markup we generate, not a DOM library." The linter is for email markup, "mostly table markup and inline styles", and the doc asks for its blind spots to be listed. That keeps the install small at the cost of some accuracy on unusual HTML.
+**Regex and tokenizers, not a DOM.** The constraints section of the toolkit doc is explicit: "HTML is scanned with small tokenizers and regexes over the markup we generate, not a DOM library." The linter is for email markup, "mostly table markup and inline styles", and the doc asks for its blind spots to be listed. That keeps the install small at the cost of some accuracy on unusual HTML. The same approach shows up in the Light / Dark preview: 1.2.3 fixed `withScheme` so it "no longer inserts its `color-scheme` style inside a `<head>` that only appears in a comment, a script, a style, a textarea, a title or an attribute value". Scanning markup by hand means handling those cases yourself.
 
-**100% coverage, enforced.** `vitest.config.ts` sets thresholds of 100 for statements, branches, functions and lines, and CI runs `npm run test:coverage`. [#75](https://github.com/LLazyEmail/template-runtime-display/pull/75) reports "260 tests, 100% coverage" at that point. A full gate is strict, and it is realistic here because the code is mostly pure functions.
+**100% coverage, enforced.** `vitest.config.ts` sets thresholds of 100 for statements, branches, functions and lines, and CI runs `npm run test:coverage`. [#75](https://github.com/LLazyEmail/template-runtime-display/pull/75) reported "260 tests, 100% coverage" in November. On `main` at 1.3.0, `npm run test:coverage` runs 460 tests in 21 files, and all 36 measured files are fully covered (961/961 statements, 731/731 branches, 198/198 functions, 857/857 lines). Much of the growth is edge-case suites such as `test/quality-cli-edge-cases.test.ts` and `test/cli-and-pipeline-edge-cases.test.ts`, plus `test/examples.test.ts`, which runs every `.mjs` example. A full gate is strict, and it is realistic here because the code is mostly pure functions.
 
-**One big `check` script.** `npm run check` runs format check, lint, typecheck, build, tests, a smoke test of the built CLI and `publint`, and `prepublishOnly` runs it. CI runs the same steps on a Node 24 and 26 matrix ([#57](https://github.com/LLazyEmail/template-runtime-display/pull/57)), with CodeQL and ESLint as separate workflows.
+**One big `check` script.** `npm run check` runs format check, lint, typecheck, build, tests, a smoke test of the built CLI and `publint`, and `prepublishOnly` runs it. CI runs the same steps on a Node 24 and 26 matrix ([#57](https://github.com/LLazyEmail/template-runtime-display/pull/57)), with CodeQL and ESLint as separate workflows. Since 1.3.0 the `Release corpus` workflow also renders the corpus letters on every pull request.
 
 **A generated sample on every PR.** The `Generate` workflow builds `generated/letter.html` and hands it to the shared [email-template-workflows](https://github.com/LLazyEmail/email-template-workflows) action, which uploads it as an artifact and comments on the PR. Reviewers can open the actual email without checking out the branch.
 
-**Docs for agents, shipped in the package.** `AGENTS.md`, `llms.txt` and `llms-full.txt` are in the npm `files` list. An AI coding agent working in a consumer project finds the API reference in `node_modules` without going online.
+**Docs for agents, shipped in the package.** `AGENTS.md`, `llms.txt` and `llms-full.txt` are in the npm `files` list. An AI coding agent working in a consumer project finds the API reference in `node_modules` without going online. `AGENTS.md` now has six "Hard rules for AI agents". The first two are non-negotiable: coverage stays at 100%, and Prettier must pass. The other four come from real CI failures: changeset frontmatter uses single quotes and a colon, bot dependency PRs get their changeset from CI, release tags are `v<version>`, and actions are pinned by a SHA that exists.
+
+**Releases through Changesets.** A change ships with a `.changeset` fragment. On `main`, `changesets.yml` opens a "Version packages" PR; merging it bumps the version, writes `CHANGELOG.md`, creates the `v<version>` tag and GitHub Release, and dispatches `publish.yml` to publish to GitHub Packages. Renovate and Dependabot PRs get a patch fragment from `add-bot-changeset.yml`.
+
+**Open PRs stay current.** `.github/workflows/auto-rebase-prs.yml` calls `LLazyEmail/pr-rebase/.github/workflows/reusable-auto-rebase.yml`, pinned to `v1.0.0` by commit SHA, after each push to `main`, every 6 hours and on manual dispatch. It updates PRs that are behind, asks Renovate to rebase its own PRs, and labels conflicts `has-conflicts` and failing checks `checks-failing`.
 
 ## How to use it or contribute
 
-**Install.** The package is on GitHub Packages, not npmjs.com. Copy `.npmrc.example` to `.npmrc` in your project, and use a `GITHUB_TOKEN` with `read:packages`.
+**Install.** The package is on GitHub Packages, not npmjs.com. Copy `.npmrc.example` to `.npmrc` in your project, and set `NODE_AUTH_TOKEN` to a GitHub token with `read:packages`.
 
 ```bash
 npm install @llazyemail/template-runtime-display
@@ -201,7 +230,7 @@ npx template-runtime-display dev ./letter.mjs
 
 **Use it in CI.** Run `inspect` with `--out` and `--json`, upload both files as artifacts, and add `--fail-on error` once your templates are clean.
 
-**Contribute.** Clone the repository, run `npm ci`, then `npm run demo` to see the broken-on-purpose example. Before opening a PR, run `npm run check` and `npm run test:coverage`. New executable files need full coverage. The toolkit doc's "Still to do" line is a good place to start: "dark-mode image rules and the remaining lint rules."
+**Contribute.** Clone the repository, run `npm ci`, then `npm run demo` to see the broken-on-purpose example. Before opening a PR, run `npm run check` and `npm run test:coverage`. New executable files need full coverage. Those remaining lint rules have since shipped in 1.3.0, so a good place to start now is the corpus: `corpus/README.md` asks for a new letter whenever a real template is migrated onto this runtime.
 
 ## Lessons learned
 
@@ -217,10 +246,13 @@ npx template-runtime-display dev ./letter.mjs
 
 From the repository today:
 
-- **Finish the toolkit.** The status list names dark-mode image rules and more lint rules, and suggests running the linter over the existing LLazyEmail templates first and keeping "only rules that find something real".
-- **Settle the open questions**: whether `check` should default to on in the CLI, per-call rule severity, and the 102 KB budget.
-- **Tidy the dependency list.** The README says "No runtime dependencies", but `package.json` lists `@llazyemail/render-template` and `markup-generator` under `dependencies`. render-template is what the runtime builds on, so the README line is out of date. `markup-generator` is only imported by `scripts/generate.mjs` and is already in `devDependencies`, so it could leave the runtime list.
-- **Cut a release.** The latest release is v1.2.1 from 26 October. `qualityReport`, `renderEmail({ check: true })` and `inspect --fail-on` merged on 9 and 10 November, so they are on `main` but not yet in a published version.
-- **Move off the git pin.** The README itself prefers "a published version from GitHub Packages when one is available and compatible, to reduce install fragility" over `github:LLazyEmail/render-template#0.3.0`.
+- **Finish the toolkit.** The remaining lint rules, including the dark-mode image prompt, shipped in 1.3.0. The suggested next step in the doc still stands: run the linter over the existing LLazyEmail templates and keep "only rules that find something real". The corpus is the natural place to do that.
+- **Settle the open questions**: whether `check` should default to on in the CLI, per-call rule severity, and the 102 KB budget. `lintEmail` already accepts `{ off }` to switch named rules off, which covers part of the severity question.
+- **Update stale docs.** The README's "Planned: Email Quality Toolkit" section still says the linter, the dark-mode contrast rules and `result.quality` "are next", and the toolkit doc still says the remaining rules are "Implemented on `feat/remaining-lint-rules` (draft, not merged)". All of them are on `main` and in 1.3.0.
+- **Close finished issues.** [#79](https://github.com/LLazyEmail/template-runtime-display/issues/79) (the README dependency claim) and [#80](https://github.com/LLazyEmail/template-runtime-display/issues/80) (a release for `qualityReport`, `check: true` and `--fail-on`) are still open, although #78 fixed the README and later releases shipped those features.
+- **Clear the dependency alerts.** Four Dependabot alerts are open (#7 to #10) on the dev-only packages `cross-spawn` and `minimatch`. Draft PR [#108](https://github.com/LLazyEmail/template-runtime-display/pull/108) bumps both in `package-lock.json` only, and its checks are green. The Renovate PRs [#86](https://github.com/LLazyEmail/template-runtime-display/pull/86) and [#87](https://github.com/LLazyEmail/template-runtime-display/pull/87) are still open.
+- **Know which versions were published.** GitHub Packages has 1.2.4, 1.2.5 and 1.3.0 from December, but not 1.2.2 or 1.2.3, which were tagged before the publish dispatch was fixed.
+
+Done since the first version of this article: the dependency list was corrected (#78), the git pin was replaced by the published `^0.3.0` package (#82), and the release with `qualityReport`, `check: true` and `inspect --fail-on` shipped.
 
 If you generate HTML email in code, the pattern is the useful part even if you never install the package: split the email into named parts, run them in order, record what each one did, and give yourself a page that shows it.
