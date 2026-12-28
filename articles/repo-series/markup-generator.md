@@ -22,7 +22,7 @@ The README of [markup-generator](https://github.com/LLazyEmail/markup-generator)
 
 It also has a line that only an author would write: "Arthur calling it **WRITE** because one of the main goals for this project was to write a file on a disk."
 
-The package is on the public npm registry as `markup-generator`, version 4.1.0, with 2,306 downloads in the month to 15 November 2026. It is a dependency of [generate-template](./generate-template.md), which routes every disk write through it, and of [template-runtime-display](./template-runtime-display.md).
+The package is on the public npm registry as `markup-generator`, version 4.3.1, with 2,567 downloads in the month to 27 December 2026. It is a dependency of [generate-template](./generate-template.md), which routes every disk write through it, and of [template-runtime-display](./template-runtime-display.md).
 
 ## What it is
 
@@ -32,6 +32,7 @@ Today, `npm install markup-generator` gives you one package with a small API:
 - **`writeGeneratedEmail({ content, fileName, label, dir, logger })`** is a wrapper for email build scripts. On a known error it logs, "sets `process.exitCode = 1`, and resolves `undefined` — **does not throw**."
 - **`generateFileName(prefix)`** returns a name with a UUID appended.
 - **`readJson`, `writeJson`, `loadData`, `loadContent`, `readFrontMatter`** cover the read side.
+- **`validateTemplateData(data)` and `hasErrors(results)`** check a template's title, preview and body content and return structured errors and warnings.
 - **A CLI**, `npx markup-generator name|write …`.
 - **`markup-generator/browser`**, a browser-safe entry that exports only `generateFileName`.
 
@@ -39,7 +40,7 @@ Every failure is a `MarkupGeneratorError` with one of nine codes: `EMPTY_CONTENT
 
 It has one runtime dependency, `gray-matter`, for front matter.
 
-## A history in three eras
+## A history in four eras
 
 ### Era 1: a JavaScript helper (2021 to 2023)
 
@@ -74,6 +75,12 @@ The fix was a five-phase plan, recorded in `docs/v4-monorepo.md`:
 
 All five phases landed between 23 and 26 October.
 
+### Era 4: the 4.x releases (November and December 2026)
+
+On 17 November 2026, the Changesets setup made its first release. [#355](https://github.com/LLazyEmail/markup-generator/pull/355) connected it to npm trusted publishing, and [#356](https://github.com/LLazyEmail/markup-generator/pull/356) shipped 4.2.0 with the November work that had been waiting under `[Unreleased]`: `createConsoleLogger`, `validateTemplateData` and `hasErrors`, and a CLI that writes failures to stderr and sets `process.exitCode` instead of throwing.
+
+December was about making the documentation and the code agree. [#365](https://github.com/LLazyEmail/markup-generator/pull/365) fixed the examples and added new ones. The `validate-and-write.ts` example had been failing because `validateTemplateData` and `hasErrors` were documented and used, but the root package did not export them. Version 4.3.0 ([#369](https://github.com/LLazyEmail/markup-generator/pull/369)), on 21 December, exported both, along with the `ValidationResult` and `ValidationLevel` types. The same release included [#366](https://github.com/LLazyEmail/markup-generator/pull/366): `interpolate` now reads only a data object's own properties. A few minutes later, 4.3.1 ([#370](https://github.com/LLazyEmail/markup-generator/pull/370)) shipped the `writeJson` fix from [#367](https://github.com/LLazyEmail/markup-generator/pull/367), and [#368](https://github.com/LLazyEmail/markup-generator/pull/368) added a reference for the CLI, validation and error codes.
+
 ## Architecture
 
 The repository now has seven workspace packages under `packages/`:
@@ -90,7 +97,7 @@ The repository now has seven workspace packages under `packages/`:
 
 The layering is the point. `email` builds on `write`, which builds on `fs`. `read` is the only package that imports `gray-matter`. In the words of the v4 doc: "`gray-matter` is imported only by `@llazyemail/read` in the monorepo."
 
-The root `markup-generator` package re-exports the workspace packages and adds the CLI binary and the `./browser` entry.
+The root `markup-generator` package re-exports the workspace packages and adds the CLI binary and the `./browser` entry. Since December, `docs/architecture.md` draws the whole dependency graph and walks through the two template pipelines: `generateTemplate`, driven by command-line arguments, and `TemplateGenerator`, driven by a catalog.
 
 ## How it works, step by step
 
@@ -125,9 +132,19 @@ Since 4.0.0 it is silent by default. The interface comment gives the reason: "De
 
 Each error code has a default message ([#276](https://github.com/LLazyEmail/markup-generator/pull/276)), and the constructor uses it when no message is passed. [#314](https://github.com/LLazyEmail/markup-generator/pull/314) added `JSON_WRITE` with a `cause`, plus a `--verbose` (`-v`) CLI flag that prints the code, stack and cause. Later PRs added `formatMarkupError` for consistent debug output ([#317](https://github.com/LLazyEmail/markup-generator/pull/317)) and `createConsoleLogger`.
 
+### Only your own data
+
+`interpolate` replaces `{{key}}` and `{{nested.key}}` placeholders with HTML-escaped values, and renders a missing key as an empty string. It used the `in` operator to look keys up, and `in` also finds properties inherited from `Object.prototype`. Version 4.3.0 changed the lookup to `Object.prototype.hasOwnProperty`, so placeholders such as `{{constructor}}` and `{{toString}}` now render as an empty string instead of putting a prototype function into the output.
+
+### Serializing JSON before touching the disk
+
+`writeJson` had a similar quiet failure. `JSON.stringify` returns `undefined` for `undefined`, functions and symbols. In pretty mode, the default, the function turned that into the literal text `undefined` and wrote it to the file. Since 4.3.1 it serializes first and throws `JSON_WRITE` if there is no JSON representation, before it creates the directory or writes anything.
+
 ### One argument parser, not two
 
 The CLI is small, `markup-generator name <prefix>` and `markup-generator write …`, but even it had a bug worth knowing about. Before [#294](https://github.com/LLazyEmail/markup-generator/pull/294), `parseArgv` and `runCli` each had their own way of reading arguments. The fix made `runCli` use `parseArgv`, "so `--prefix=news` works and a bare `--prefix` no longer swallows the next flag". It also fixed the edge cases a hand-written parser usually gets wrong: `--key=value` is split "on the first `=` only (`--q=a=b` -> 'a=b')", `--key=` gives an empty string, and bare flags are `true`. And `runCli` "no longer mutates the global `process.argv`", which made it testable.
+
+`docs/cli-and-validation.md`, added in December, collects the commands, flags, exit codes and parsing rules in one reference.
 
 The lesson is general. Two parsers for the same input will disagree, and the disagreement will show up as a flag that works in tests and fails from the shell.
 
@@ -137,9 +154,9 @@ The lesson is general. Two parsers for the same input will disagree, and the dis
 
 ### Building one self-contained package
 
-This is the most interesting part of v4. `docs/v4-monorepo.md`'s Phase 4 section describes a plan where the scoped packages are published to npm as real dependencies: "Scoped packages: `private` removed, `version: 4.0.0`, `publishConfig.access: public`". That is not what shipped.
+This is the most interesting part of v4. `docs/v4-monorepo.md`'s Phase 4 section originally described a plan where the scoped packages are published to npm as real dependencies: "Scoped packages: `private` removed, `version: 4.0.0`, `publishConfig.access: public`". That is not what shipped. Since [#350](https://github.com/LLazyEmail/markup-generator/pull/350), the Phase 4 section describes the published self-contained package, and the original plan is kept at the bottom of the page under "Superseded Phase 4 plan (scoped packages)".
 
-[#306](https://github.com/LLazyEmail/markup-generator/pull/306), "Fix/npm publish markup generator", reversed it. Its commits read: "fix: publish self-contained markup-generator (bundle workspace pkgs)", "chore: mark scoped workspace packages private". The CHANGELOG for 4.0.0 records the result: the workspace modules "are `private: true` and are **bundled into** the root `dist/` via tsup `noExternal` — the published tarball has **zero** `@llazyemail/*` runtime dependencies." You can confirm it on the registry. `npm view markup-generator@4.0.0 dependencies` lists only `gray-matter`, and `@llazyemail/fs` does not exist on npm.
+[#306](https://github.com/LLazyEmail/markup-generator/pull/306), "Fix/npm publish markup generator", reversed it. Its commits read: "fix: publish self-contained markup-generator (bundle workspace pkgs)", "chore: mark scoped workspace packages private". The CHANGELOG for 4.0.0 records the result: the workspace modules "are `private: true` and are **bundled into** the root `dist/` via tsup `noExternal` — the published tarball has **zero** `@llazyemail/*` runtime dependencies." You can confirm it on the registry. `npm view markup-generator@4.0.0 dependencies` lists only `gray-matter`, the same as 4.3.1, and `@llazyemail/fs` does not exist on npm.
 
 The README now leads with this: "`npm install markup-generator` is the only install path." The internal packages are a way to organize the source, not a public API, and MIGRATION.md warns: "Do not `npm install @llazyemail/…` — those packages are not on the registry."
 
@@ -160,6 +177,10 @@ v4 removed exactly one function, `writingFile`, and deprecated two others, `writ
 ### Fifteen small docs PRs in one day
 
 On 12 November, PRs [#334](https://github.com/LLazyEmail/markup-generator/pull/334) to [#348](https://github.com/LLazyEmail/markup-generator/pull/348) are fifteen documentation PRs titled "small improvement 1" to "5" for the README, the docs folder and the agent and changelog files. The same day, [#349](https://github.com/LLazyEmail/markup-generator/pull/349) added Changesets for automatic versioning, and [#333](https://github.com/LLazyEmail/markup-generator/pull/333) added a render workflow that uses [email-template-workflows](./email-template-workflows.md) `@v3`.
+
+### Examples that are also tests
+
+There are five runnable scripts in `examples/`: writing a newsletter, reading front matter, validating and writing, handling errors, and writing an email with a logger. [#365](https://github.com/LLazyEmail/markup-generator/pull/365) added tests that run every script in that folder with `tsx` and check its exit code and output, so a broken example fails `pnpm test`. The same December work added edge-case tests for the CLI, validation and templating. On current `main`, the root test suite runs 268 tests in 13 files, and the internal packages run another 97, for 365 passing tests.
 
 ## Design decisions and trade-offs
 
@@ -185,9 +206,13 @@ import { writeGeneratedFile, writeGeneratedEmail, generateFileName } from 'marku
 const path = await writeGeneratedFile({ content: '<html>…</html>', fileName: 'newsletter.html', dir: 'generated' });
 ```
 
-Node 20 or newer is required, according to the README. CI tests on Node 22, 24 and 26 ([#301](https://github.com/LLazyEmail/markup-generator/pull/301)).
+Node 20 or newer is required, according to the README. CI tests on Node 22, 24 and 26 ([#301](https://github.com/LLazyEmail/markup-generator/pull/301)), running lint, a type check, and the Turbo build and tests. The Node 22 job also runs coverage. The release and render workflows now run on Node 26 ([#363](https://github.com/LLazyEmail/markup-generator/pull/363)), and every action they use is pinned to a commit SHA: the render workflow pins email-template-workflows v3.1.1 at `8d28a67`.
 
-To contribute, clone the repository and run `pnpm install`, then `pnpm exec turbo run build test`. Start with `AGENTS.md` if you work with an AI agent, and use `docs/packages/` for each internal package. Upgrading from 3.x? `MIGRATION.md` has an old-to-new import table.
+To contribute, clone the repository and run `pnpm install` (the repository pins pnpm 12.23.0), then `pnpm exec turbo run build test`. Start with `AGENTS.md` if you work with an AI agent, and use `docs/packages/` for each internal package. Upgrading from 3.x? `MIGRATION.md` has an old-to-new import table.
+
+Every user-facing change needs a changeset, created with `pnpm changeset`. On each push to `main`, `changesets.yml` keeps a "Version packages" pull request open. Merging that pull request is the release: `scripts/release-tag.sh` tags the commit `markup-generator@<version>` and the workflow creates a GitHub Release, then dispatches `npm-publish.yml`. That workflow type-checks, builds, tests and does a dry-run pack before publishing with provenance through npm trusted publishing (OIDC), without an `NPM_TOKEN`. Versions already on npm are skipped.
+
+The repository has four workflows: CI, the render smoke test, Version packages and Publish to npm. Unlike some of its sibling repositories, it has no auto-rebase workflow yet.
 
 ## Lessons learned
 
@@ -203,9 +228,11 @@ To contribute, clone the repository and run `pnpm install`, then `pnpm exec turb
 
 From the repository today:
 
-- **Fix the stale Phase 4 text.** `docs/v4-monorepo.md` still describes publishing scoped packages, while the CHANGELOG, MIGRATION and npm all show the self-contained model.
-- **Ship v5** to remove the deprecated `writeHTML` and `isFolderExists`.
-- **Finish the harvested ideas.** `future-ideas.md` lists the HTML sanity check, more template option guards and real-world fixtures as the remaining high-value items.
-- **Release the Unreleased section.** The CHANGELOG has an `[Unreleased]` section with the November additions, and the Changesets setup from #349 is what will turn it into the next release.
+- **Merge the real-world fixtures.** [#373](https://github.com/LLazyEmail/markup-generator/pull/373) adds trimmed copies of the HackerNoon newsletter and the front-matter recipe list under `tests/fixtures/`, with a smoke test that reads both.
+- **Finish the harvested ideas.** `future-ideas.md` lists the HTML sanity check, more template option guards and real-world fixtures as the remaining high-value items. The HTML sanity check and the template option guards exist on the `feat/html-sanity-check` and `feat/template-option-guards` branches, which do not have pull requests yet.
+- **Agree on the next cycle.** Draft [#374](https://github.com/LLazyEmail/markup-generator/pull/374) proposes an ordered plan: merge the fixtures, add an auto-rebase workflow that calls the shared `LLazyEmail/pr-rebase` workflow, ship the pending branches as 4.4.0 after adding contract tests for downstream consumers, and defer v5.
+- **Ship v5** to remove the deprecated `writeHTML` and `isFolderExists`. `docs/v5-deprecation-plan.md` ([#354](https://github.com/LLazyEmail/markup-generator/pull/354)) lists the replacements and the consumers to check. A `feat/runtime-deprecation-warnings` branch would warn once at runtime in a 4.x release, but it currently fails a test that expects `isFolderExists` to be the same function as `ensureDir`.
+- **Done since November.** [#350](https://github.com/LLazyEmail/markup-generator/pull/350) rewrote the Phase 4 text in `docs/v4-monorepo.md`, and 4.2.0 released the November additions.
+- **Clean up the leftover notes.** Issue [#352](https://github.com/LLazyEmail/markup-generator/issues/352), which tracked the Phase 4 text, is still open. `CHANGELOG.md` still repeats those additions under an older `[Unreleased]` section that says they are queued for 4.2.0; there are no pending changesets. `docs/v4-monorepo.md`, `docs/v5-deprecation-plan.md` and parts of the README and `docs/architecture.md` also still mention earlier releases or the earlier publishing steps.
 
 The lesson travels beyond file writing. A helper that every project needs is worth a real API, real errors and a real changelog, and it is worth a written plan when it is time to restructure it.
