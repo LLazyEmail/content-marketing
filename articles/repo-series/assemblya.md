@@ -1,38 +1,39 @@
 ---
-title: "How AssemBLYA works: a bilingual Docusaurus site for a veterans-led hardware project"
+title: "How AssemBLYA works: a trilingual Docusaurus site for a veterans-led hardware project"
 series: "How my repositories work"
 repo: https://github.com/atherdon/assemblya
 tags: [docusaurus, documentation, github-actions, i18n, open-source]
 ---
 
-# How AssemBLYA works: a bilingual Docusaurus site for a veterans-led hardware project
+# How AssemBLYA works: a trilingual Docusaurus site for a veterans-led hardware project
 
-AssemBLYA is the public documentation site of a veterans-led engineering project. The project builds a **modular payload delivery platform**: drop systems that mount under a drone. In its own words, every new version should be "simpler, more reliable, easier to manufacture, easier to repair, significantly more affordable."
+AssemBLYA is the public documentation site of a veterans-led engineering project. The project builds a **modular payload delivery platform**: drop systems that mount under a drone. Its mission page says every new version should be simpler, more reliable, easier to manufacture, easier to repair, and significantly more affordable.
 
-The repository, [`atherdon/assemblya`](https://github.com/atherdon/assemblya), is where that story is written down. It holds the mission, the roadmap, the product line, competitor teardowns, 3D-print references, procurement notes, and a small marketing front end (pricing, FAQ, timeline, About us), in English and Ukrainian.
+The repository, [`atherdon/assemblya`](https://github.com/atherdon/assemblya), is where that story is written down. It holds the mission, the roadmap, the product line, competitor teardowns, 3D-print references, procurement notes, and a small marketing front end, now in English, Ukrainian, and French. This article is about how that documentation site is built and maintained.
 
-This article is part of a series about my repositories. It covers what is in the repo, how the site is built, how content moves from a phone photo to a published page, how CI keeps it honest, and what four months of history taught me. Every number below comes from the repository itself (git history, pull requests, and the scripts), as of mid-November 2026.
+This is part of a series about my repositories. The previous version of this article described the site in mid-November 2026, when it was still bilingual and its CI still used version 1 of my shared workflows. Since then the site gained a French locale, moved to Node.js 26, and switched every shared workflow to `documentation-actions@v2`. The snapshot below is `main` at [`c356456`](https://github.com/atherdon/assemblya/commit/c356456d7fec5f8bcc09c98abd79d82458a56a4d), committed on 2026-12-06, with the issue tracker as read on 2026-12-29. The full evidence is in [assemblya-sources.md](./assemblya-sources.md).
 
 ## The repository at a glance
 
 | | |
 | --- | --- |
 | First commit | 2026-07-11 |
-| Commits on `main` | 504 |
-| Pull requests | 45 merged, 9 closed, 14 open (22 of all PRs were opened by Renovate) |
-| Issues | 43 open, 4 closed |
-| Docs pages | 31 English pages in `docs/` plus a generated index, 31 Ukrainian pages in `i18n/uk/` |
-| Images | 283 files under `static/img/` (about 262 MB of `static/`) |
-| Stack | Docusaurus 3.10, React, TypeScript type-check, local search, EN + UK locales |
-| CI | 13 GitHub Actions workflows, all thin callers of `LLazyEmail/documentation-actions` |
+| Commits on `main` | 582 (136 of them merge commits) |
+| Tracked files | 544 |
+| Pull requests | 87 total: 65 merged, 13 closed without merging, 9 open; 31 opened by Renovate |
+| Issues | 44 open, 4 closed |
+| Docs pages | 31 English pages in `docs/` plus a generated index; 31 Ukrainian pages; 8 pages under French |
+| Assets | 283 files under `static/img/` (`static/` is about 277 MB) |
+| Stack | Docusaurus 3.10.2, React 19.3.1, TypeScript 7.0.2, Node.js 26.14.0 |
+| CI | 13 GitHub Actions workflows, 369 lines in total, all using `LLazyEmail/documentation-actions` at `@v2` |
 
-Commit activity was bursty: 105 commits in July, 177 in August, 2 in September, 84 in October and 136 so far in November. The bursts line up with two different modes of work, which I come back to later: content dumps from the field, and engineering clean-up sprints.
+Commit activity is still bursty: 105 commits in July, 177 in August, 2 in September, 71 in October, 214 in November, and 13 in December, counting by committer date. The bursts line up with two modes of work: content uploads straight from the people who work on the hardware, and engineering clean-up sprints. November added several dependency upgrades and CI changes to that second mode.
 
-The top committers say the same thing. 341 commits are by Arthur Tkachenko (mostly web-UI uploads and edits), 79 by `petroved` (the automation identity I use for cleanup PRs), 37 by `github-actions[bot]` (generated files), 21 by `atherdon`, 16 by Cursor Agent, and 10 by Renovate.
+By author name, 363 commits are by Arthur Tkachenko, 96 by `petroved` (the automation identity I use for cleanup PRs), 66 by `github-actions[bot]` (mostly generated files), 21 by `atherdon`, 20 by Renovate, and 16 by Cursor Agent.
 
 ## What the site contains
 
-The information architecture lives in `sidebars.js`, an explicit sidebar introduced in PR #23. Before that PR the site used Docusaurus' default autogenerated sidebar, and URLs carried long export paths like `/outsourcing-engineering/assemblya/...`. PR #23 moved everything into four topic folders:
+The information architecture lives in `sidebars.js`, an explicit sidebar introduced in PR #23. Before that PR the site used Docusaurus' autogenerated sidebar, and URLs carried long export paths from the original `outsourcing-engineering` folder. PR #23 moved the content into four topic folders:
 
 ```text
 docs/
@@ -40,247 +41,258 @@ docs/
   specifications/    roadmap, 3d, systems (houdini, model-222, vampire-style)
   user-guide/        orders, communication
   development/       competitors (steel-hornets, nayavu, nazarium, butterfly-case, vaaamp-drop) + research
+  communication/     report and a second communication page, not listed in the sidebar
 ```
 
-Each top-level category uses a Docusaurus `generated-index` link with its own slug (`/getting-started`, `/specifications`, …). Readers therefore get a landing page per section without anyone maintaining it.
+Each of the four top-level categories uses a Docusaurus `generated-index` link with its own slug (`/getting-started`, `/specifications`, `/user-guide`, `/development`). Readers get a landing page per section without anyone writing one. The cost of an explicit sidebar is that a new file doesn't appear automatically. Three English pages besides the generated index are absent from `sidebars.js`: `docs/communication/report.md`, `docs/communication/owl/1.md`, and `docs/development/competitors/rm.md`. Docusaurus still builds them.
 
 The content falls into three groups:
 
-1. **Narrative pages.** *Mission* explains why the project exists and sets the production model: bulk supply to units and partners, not retail. *Overview* is a one-screen summary with "at a glance" tables. *Roadmap* lists the planned payload configurations, the platform building blocks (3D-printed parts, drop mechanism, sensors and servos), cost and scale goals (10×, 30×, 50× production capacity), and the near-term workstreams.
-2. **Engineering references.** System pages such as *Garry Houdini* (`specifications/systems/houdini`), *Model 222* disassembly photos, 3D model references, and an orders page with servo sourcing notes.
-3. **Competitor research.** The largest and most image-heavy section, with teardown galleries of systems other teams field: Steel Hornets models 111 and 222, Nayavu variants, Nazarium, a butterfly-style case, and a long *research* page with 23 images.
+1. **Narrative pages.** *Mission* explains why the project exists. *Overview* is a short summary. *Roadmap* describes planned product directions, building blocks, and production goals.
+2. **Engineering references.** System pages such as *Garry Houdini* (`docs/specifications/systems/houdini/readme.md`), Model 222 photos, 3D model references, and an orders page.
+3. **Competitor research.** The largest and most image-heavy section: galleries of systems from other teams and a long `docs/development/competitors/research.md`.
 
-Next to the docs, `src/pages/` holds a small React marketing site: `index.tsx` (a homepage redesign in PR #21), `pricing.tsx` (three plans, PR #32), `faq.tsx` (EN/UK Q&A arrays, PR #33), `timeline.tsx` (built from the layout in issue #34, PR #35) and `about.tsx` (a team grid, PR #48). Each page has its own CSS module.
+### The React front end
+
+Next to the docs, `src/pages/` holds five React pages: `index.tsx` (the homepage, redesigned in PR #21), `pricing.tsx` (PR #32), `faq.tsx` (PR #33), `timeline.tsx` (PR #35), and `about.tsx` (PR #48). Each has its own CSS module.
+
+The FAQ, About, and Timeline pages read per-locale JSON from `src/data/`: nine files, three page types in three languages. `src/pages/faq.tsx` picks the data like this:
+
+```tsx
+const { i18n } = useDocusaurusContext();
+const items: FaqItem[] =
+  i18n.currentLocale === 'uk'
+    ? faqUk
+    : i18n.currentLocale === 'fr'
+      ? faqFr
+      : faqEn;
+```
+
+The same conditional appears in `about.tsx` and `timeline.tsx`. The FAQ is an accessible accordion: ten questions in every locale, rendered as buttons with `aria-expanded` and `aria-controls`. Pricing works differently. Its three plans are defined inline in `pricing.tsx` with `translate()` calls, which read `i18n/<locale>/code.json`.
+
+Much of this front end is openly unfinished. The FAQ introduction says "Placeholder copy for now.", the timeline says "Placeholder content for now.", and the pricing features are still named `feature1` through `feature5`. The datasets also differ between languages: the English and French team files list 11 people, the Ukrainian one 9. The Ukrainian timeline consists of generic placeholder entries, while the English and French timelines repeat one July 2024 entry, including the same React key. Draft PR #134 proposes removing that duplicate and adding tests for all of `src/data/`.
 
 ## Architecture
 
+```mermaid
+flowchart TD
+  A[docs/ English] --> D[Docusaurus 3.10.2]
+  B[i18n/uk and i18n/fr] --> D
+  C[src/ React pages and JSON data] --> D
+  S[static/ images] --> D
+  D --> E[build/, build/uk/, build/fr/]
+  E --> F[check-build-images.mjs]
+  F --> G[allowlist of known missing assets]
+  H[push to main] --> I[documentation-actions@v2 deploy]
+  H --> J[generated CHANGELOG.md and docs/pages-index.md]
+```
+
 ### Docusaurus configuration
 
-`docusaurus.config.js` is short and opinionated:
+`docusaurus.config.js` sets the canonical URL to `https://atherdon.github.io` and the base path to `/assemblya/`. That base path matters again in the image checks. Other settings:
 
-- `baseUrl: '/assemblya/'`, because the site is served under a project path. That detail matters again in the image checks.
-- `onBrokenLinks: 'throw'`. A broken internal link fails the build. That's the strictest setting and it's on purpose.
-- `onBrokenMarkdownLinks: 'warn'` and `onBrokenMarkdownImages: 'warn'`. Broken *Markdown* links and images only warn. That's a deliberate compromise for a repo that has always had some unrecoverable images (more on that below), and a separate post-build check makes up for it.
-- `i18n: { defaultLocale: 'en', locales: ['en', 'uk'] }` with a navbar locale dropdown.
-- `@easyops-cn/docusaurus-search-local` for offline full-text search (PR #11), so there's no Algolia account to manage.
-- Font Awesome icons in the navbar and footer (PR #14), plus social and contact links (Instagram, Facebook, LinkedIn, TikTok, support, email).
+- `onBrokenLinks: 'throw'`. A broken internal link fails the build.
+- `markdown.hooks.onBrokenMarkdownLinks` and `onBrokenMarkdownImages` are both `'warn'`. Broken Markdown links and images only warn, because some image files are lost. A separate post-build check covers the published images.
+- `trailingSlash: false`, and the blog plugin is disabled because the repository has no blog.
+- `@easyops-cn/docusaurus-search-local` 0.55.3 provides offline search (PR #11), so there is no external search account to manage. It indexes docs and pages and loads the English and French language packs. Ukrainian still has no dedicated search language.
+- Font Awesome 7.3.1 provides the navbar and footer icons (PR #14). The navbar also has the locale dropdown.
 
-### Two languages, one tree each
+### Tooling versions
 
-PR #27 added i18n in one go: 209 files and +2,612 lines. The Ukrainian site mirrors the English one:
+`package-lock.json` resolves Docusaurus core and the classic preset to 3.10.2, React and React DOM to 19.3.1, and MDX React to 3.1.1. The development tools are TypeScript 7.0.2, ESLint 10.15.0, and Prettier 3.10.1. `.nvmrc` names 26.14.0, and `engines.node` requires `>=26.14.0`.
+
+`tsconfig.json` enables `strict` and covers `src/`, `docusaurus.config.js`, and `sidebars.js`. `npm run typecheck` runs `tsc --noEmit`. Renovate, configured in `renovate.json`, runs before 6 a.m. on Mondays in Europe/Kyiv, groups Docusaurus packages, and leaves minor and patch updates for manual merging.
+
+### Three languages
+
+PR #27 added Ukrainian, mirroring the English tree. PR #127, merged on 2026-12-03, applied an uploaded patch to add French and then removed that patch file.
 
 ```text
 docs/                                         English source
-i18n/uk/
+i18n/<uk|fr>/
   code.json                                   homepage + React UI strings
   docusaurus-theme-classic/{navbar,footer}.json
   docusaurus-plugin-content-docs/
     current.json                              sidebar category labels
-    current/                                  Ukrainian docs tree (same paths as docs/)
+    current/                                  localized docs tree
 ```
 
-The rule in `CONTRIBUTING.md` is simple: if a page exists in Ukrainian, edit both trees. Contributors aren't trusted to remember it, so `scripts/check-i18n-sync.mjs` compares the two file lists and prints anything that exists on only one side. It's advisory (exit 0 unless `--strict`) because translation lags are normal. The point is to keep them visible.
+French is a partial translation. Only four pages are actually translated: the introduction, mission, overview, and roadmap. The French overview and roadmap link to four other pages (3D models, the Vampire-style system, orders, and Steel Hornets). With `onBrokenLinks: 'throw'`, those missing targets broke the French build, so PR #127 added byte-identical English copies of those four files. The other 23 English pages have no French file, and Docusaurus falls back to English for them. That is why all three locales build the same 45 HTML files.
 
-`npm run build` builds both locales. The Ukrainian site is served under `/assemblya/uk/`, and `npm run docs:uk` starts the dev server in that locale.
+`npm run build` builds every locale. English is served under `/assemblya/`, Ukrainian under `/assemblya/uk/`, and French under `/assemblya/fr/`. Developers can run one localized site with `npm run docs:uk` or `npm run docs:fr`.
 
-### Static images, not co-located images
+### What the translation check does and doesn't see
 
-Images live in `static/img/<topic>/...` and pages reference them as root-absolute paths (`/img/houdini/...`). Docusaurus serves `static/` at the site root and prefixes the `baseUrl` for Markdown images automatically. For raw JSX `<img>` tags in MDX it doesn't, which is why several pages use `useBaseUrl()` (PRs #92 and #97).
+`scripts/check-i18n-sync.mjs` is 32 lines long. It compares Markdown paths between `docs/` and the Ukrainian tree, ignoring the generated `pages-index.md` (PR #114). It is advisory: it exits 0 unless run with `--strict`. Today it reports zero differences in both directions.
 
-One `static/` tree means the English and Ukrainian pages share the same image files. A recompression or a path fix then lands once, not twice.
+That green result overstates things in two ways. First, the script hard-codes `i18n/uk/...`, so it never looks at French. Second, its recursive walker resets the base directory at every level:
+
+```js
+if (ent.isDirectory()) out.push(...mdFiles(p));
+else if (ent.name.endsWith('.md')) out.push(path.relative(dir, p).split(path.sep).join('/'));
+```
+
+`path.relative` is computed against the file's immediate parent, not the docs root. Running the script in a temporary directory with `docs/guide/a.md` and a Ukrainian `other/a.md` printed zero differences and exited 0 even with `--strict`. A direct comparison of full paths shows that the current Ukrainian tree really does match the English one, but a future mismatch between two files with the same name in different folders would go unnoticed. Draft PR #133 fixes this and adds 33 unit tests for the four scripts.
+
+## Images
+
+### Mostly static, with some copies
+
+Most images live in `static/img/<topic>/`, and pages in all languages reference them as root-absolute paths such as `/img/plan/MainPlan.jpg`. Docusaurus adds the base path to Markdown images automatically. Raw JSX `<img>` tags don't get that prefix, so they use `useBaseUrl()`, for example in `docs/development/competitors/steel-hornets/222/dissasembled.md`:
+
+```mdx
+import useBaseUrl from '@docusaurus/useBaseUrl';
+```
+
+```mdx
+<img src={useBaseUrl('/img/steel-hornets/diss/IMG_20260621_233345_645.jpg')} alt="IMG_20260621_233345_645.jpg" style={{maxWidth: '800px', height: 'auto', display: 'block', margin: '0 auto'}} width={800} height={600} loading="lazy" />
+```
+
+The homepage uses the same hook for its hero and mission images. Not every asset is shared, though. The Ukrainian tree carries its own 43 image and video files, many of them duplicates of files in `static/img/`. Issue #43 proposes moving docs images into `static/img/`, and issue #42 tracks heavy images; the largest single image is still about 6.2 MB.
+
+### Getting out of Git LFS
+
+AssemBLYA notes started on 2026-06-21 as a folder in my larger `fuck-ecoflow` docs repository, which stores media in Git LFS. Some files arrived here as LFS pointer files, small text stubs that start with `version https://git-lfs.github.com/spec/v1`. The real objects weren't available. On the live site a pointer looks like a broken image, because Docusaurus will happily copy a text file named `.jpg`.
+
+PRs #89, #90, #91, and #97 restored real binaries as normal git blobs, in batches of at most 15 files per PR. The repository still doesn't use LFS: there is no `.gitattributes`, and the build image check checks out with `lfs: false`. The cleanup wasn't quite complete. Six LFS pointer files remain in the tree: two logos and their Ukrainian copies, plus one competitor photo stored in both `docs/` and `static/`.
+
+The restored images were also heavy. PRs #99, #100, and #102 recompressed competitor galleries, converting large PNG photos to JPEG and updating the English and Ukrainian pages together. The originals remain in git history.
+
+### Two image checks
+
+`scripts/check-missing-images.mjs`, exposed as `npm run check:images`, reads Markdown and MDX under `docs/` and `i18n/` and reports `![…](…)` references that don't resolve on disk. It skips external URLs. Since PR #114, broken references inside HTML comments are printed separately as hidden, so deliberately hidden sections don't inflate the count. The current run finds 24 missing references: twelve cheap-steal photos, missing in both English and Ukrainian. One more missing reference is hidden on the Nayavu page. The command exits 0 unless given `--strict`.
+
+This source-level check can't see raw HTML or JSX images, base-path mistakes, or files that exist but aren't images. PR #98 therefore added `scripts/check-build-images.mjs`, a 336-line script that walks every HTML and CSS file in `build/`. It collects `<img>` sources, `srcset` candidates, `<source>` elements, and CSS `url(…)` references, then:
+
+1. resolves each URL against `build/`, removing `--base-url /assemblya/`;
+2. checks that the file exists and is non-empty;
+3. identifies the format from magic bytes (PNG, JPEG, GIF, WebP, AVIF, ICO, SVG, BMP) rather than the extension;
+4. rejects anything that starts with the LFS pointer header.
+
+The report is Markdown, printed to the log and appended to the GitHub job summary. Any failure outside `scripts/build-image-allowlist.txt` exits with 1. The allowlist has 31 entries, often two or three spellings of the same asset (a basename, a site path, or a hashed filename), grouped under comments that explain why each asset is missing. Issue #105 tracks recovering the originals.
+
+PR #98's first dry run found 92 non-allowlisted failures, which is the best argument for checking build output: the site had been building successfully the whole time. A local build of the current commit generated 135 HTML files across the three locales. The post-build check inspected 908 image references, skipped 24 external ones, counted 57 allowlisted occurrences, and reported 0 failures.
+
+Both advisory ideas are a form of tolerance, and tolerance has edges. External image URLs are skipped by both checks. The Ukrainian roadmap used to load two such URLs from GitHub, and the files behind them were empty two-byte placeholders, so neither check reported the broken images. PR #128 (2026-12-06) switched that page to the same `/img/plan/` JPEGs used by the English and French roadmaps. The patch that carried the fix remains in the repository root as `fix-uk-roadmap-images.patch`.
+
+## The content workflow
+
+The repository still shows two different ways content arrives.
+
+**Straight from the field.** Many commits are titled "Add files via upload". Photos and Markdown edits come through the GitHub web UI, often directly to `main`. This is convenient for the person who knows the hardware, and it is also the source of most maintenance problems. Files get renamed while Markdown keeps pointing at the old path. Sections that aren't ready are hidden inside HTML comments instead of being deleted.
+
+**Cleanup sprints through draft PRs.** The second mode is engineering work in small draft PRs. `AGENTS.md` and `CONTRIBUTING.md` describe the conventions: branch from `main`, keep PRs small, open them as drafts until CI is green, extend documentation rather than deleting it, update English and Ukrainian together, and add a `Co-authored-by: petroved` trailer. Both guides still describe translations only as English and Ukrainian.
+
+The July sprint turned a raw export into a site. PR #2 installed Docusaurus, removed a dependency that doesn't exist on npm, fixed category IDs that pointed at old paths, and disabled the empty blog. Later PRs added deployment, local search, the homepage, the topic hierarchy, localization, and the marketing pages. The November sprint dealt with images and CI.
 
 ### Generated files
 
 CI commits two files to `main`, and nobody should edit them by hand:
 
-- `CHANGELOG.md`, regenerated with `auto-changelog` after every push to `main`;
-- `docs/pages-index.md`, an "All pages" inventory produced by `scripts/generate-docs-index.mjs`.
+- `CHANGELOG.md`, regenerated after pushes to `main`;
+- `docs/pages-index.md`, an inventory produced by `scripts/generate-docs-index.mjs`.
 
-The index generator lists every page's path and front-matter title as plain code spans, not links. The comment in the script explains why: unlisted or out-of-tree docs would otherwise trip `onBrokenLinks: 'throw'`. It's a small decision that keeps a strict build setting compatible with a messy docs tree.
+The index lists every page's path and front-matter title as plain code, not links, so unlisted pages don't trip `onBrokenLinks: 'throw'`. The current index has 31 entries, and regenerating it locally produces no diff.
 
-## The content workflow
+Generated files once caused a confusing CI failure. The generator writes a compact table separator, while Prettier wants padded columns. Formatting the file by hand would only last until the next push regenerated it. PR #113 added `docs/pages-index.md` to `.prettierignore`, next to `CHANGELOG.md`. The lesson: generated files need to be excluded from every checker that runs on human-written files.
 
-The repo's history shows two very different ways content arrives.
+## CI: thirteen workflows on documentation-actions v2
 
-### Mode 1: straight from the field
+Every workflow in `.github/workflows/` uses a reusable workflow or composite action from [`LLazyEmail/documentation-actions`](https://github.com/LLazyEmail/documentation-actions) ("DA"), the shared CI library for my documentation sites. Since PR #112, merged on 2026-11-23, all 13 reference `@v2`. Eleven call reusable workflows; the other two define their own jobs and use DA's `actions/docusaurus-build@v2` composite action.
 
-Most commits are titled "Add files via upload", "Update readme.md", "111" or "333". That's the GitHub web UI on a phone or laptop: photos uploaded into a folder, a Markdown file edited in the browser, committed directly to `main`. July and August, with 282 commits between them, were almost entirely this mode.
+`@v2` is a moving major tag. When I checked, it pointed to commit `788fc9918b5a285df1e71ac93cc9f75e8f703b84`, the same commit as release v2.21.1, published on 2026-12-28. A fix released in DA reaches this repository without a PR here, and likewise a regression in a v2 release would reach it just as quickly.
 
-This is the right workflow for the person who knows the hardware. It's also the source of nearly every maintenance problem in the history:
-
-- Files get renamed or moved in the UI, and the Markdown keeps pointing at the old path. On 2026-08-09 and 08-10 the Houdini gallery was reorganized: files renamed from `…-jpg-06-25-2026_11_29_PM.png` to short names, and some moved into `static/img/houdini/butterfly/`. The page kept the old refs.
-- Sections that aren't ready are hidden with HTML comments (`<!-- … -->`) instead of being deleted. That's a good habit, but simple scanners can't see the difference.
-- Some uploads arrive damaged. The `steel-hornets-cheap-steal` photos in the repo, and the copies in the older `fuck-ecoflow` repo, are UTF-8-mangled: every non-ASCII byte became `EF BF BD`, so none of them decode as JPEG.
-
-### Mode 2: cleanup sprints through draft PRs
-
-The second mode is engineering work in small draft PRs. Some are opened by me, some by coding agents, and some are mirrored from the `LLazyEmail/assemblya` fork, which is where much of the modernization work started. The conventions are written down in `AGENTS.md` and `CONTRIBUTING.md`:
-
-- branch from `main`, keep PRs small and single-purpose, open them as **draft** until CI is green;
-- never delete content; annotate or extend it instead;
-- edit EN and UK together;
-- every commit carries a `Co-authored-by: petroved` trailer.
-
-The July sprint (PRs #2 to #48) turned a raw export into a site. PR #2 made it buildable at all: it installed Docusaurus 3.10.2, removed an npm dependency that doesn't exist (`@docusaurus/module-alias`), fixed `_category_.json` IDs that still pointed at old paths, and disabled the empty blog plugin. Later PRs added deployment, local search, SEO metadata, the homepage, the topic hierarchy, i18n, and the marketing pages.
-
-The November sprint (PRs #82 to #109) was about images and CI, and it's the more interesting story.
-
-## The image saga: LFS, pointers and the build image check
-
-### Step 1: getting out of Git LFS
-
-AssemBLYA notes started on 2026-06-21 as a folder (`docs/01-outsourcing-engineering/AssemBLYA`) in my larger `fuck-ecoflow` docs repo, which stores media in Git LFS. This repo was created three weeks later. Some files arrived here as **LFS pointer files**, the 130-byte text stubs that start with `version https://git-lfs.github.com/spec/v1`. The real objects weren't available: they returned 404 on this repo and on the fork.
-
-On the live site a pointer looks like a broken image. Docusaurus will happily copy a text file named `.jpg`.
-
-The fix ran across PRs #89, #90, #91 and finally #97, "demigrate LFS media". It replaced pointer files with real binaries committed as **normal git blobs**, in batches of at most 15 files per PR so each one stayed reviewable. It also deliberately did *not* merge the fork's PR that would have added LFS `.gitattributes`.
-
-The resulting rule is short and strict: **this repo doesn't use Git LFS**. The CI build checks out without LFS (`lfs: false`), and the build image allowlist header says "Remove an entry only after the real asset is restored (never via Git LFS)."
-
-Why not LFS? Bandwidth and storage quotas, the extra checkout step in every workflow, and the failure mode. A missing LFS object doesn't fail anything. It silently turns into a pointer that ships as an image.
-
-### Step 2: making images smaller
-
-Once the images were real, they were also heavy. PRs #99, #100 and #102 recompressed the competitor galleries. Large PNG photos became JPEG (max width 1600 px, quality about 80, mozjpeg), and the EN and UK pages were updated together.
-
-The first batch alone took 12 assets from about 7.7 MB to about 2.0 MB and the *research* page from 14.79 MB to 9.54 MB. The PRs used the same 15-files-per-PR cap. The originals are still in git history, so nothing was lost.
-
-### Step 3: checking the *built* site, not the Markdown
-
-The repo already had `scripts/check-missing-images.mjs`, which reads Markdown sources and reports `![…](…)` refs that don't resolve on disk. It's useful, but it can't see:
-
-- raw HTML and JSX `<img>` tags in MDX;
-- `baseUrl` mistakes, where the file exists but the URL the browser requests doesn't;
-- files that exist but aren't images (LFS pointers, two-byte placeholders, mangled JPEGs).
-
-PR #98 added `scripts/check-build-images.mjs` (336 lines) and the **Build image check** workflow. It runs after a real build of both locales and walks every HTML and CSS file in `build/`. For each local `<img src>`, `srcset` candidate and CSS `url(…)` that looks like an image, it checks four things:
-
-1. Resolve the URL against `build/`, respecting `--base-url /assemblya/`.
-2. Assert the file exists and is non-empty.
-3. Sniff the **magic bytes** (PNG, JPEG, GIF, WebP, ICO, BMP, SVG and so on), not the extension.
-4. Reject anything that starts with the LFS pointer header.
-
-Failures are printed as a Markdown table and written to the job summary, and the job exits 1.
-
-Some assets really are unrecoverable, so the check reads `scripts/build-image-allowlist.txt`. The allowlist works like a list of known debts:
-
-```text
-# Empty stub PNGs (2-byte CRLF placeholders) under static/img
-/img/master-plan.png
-...
-# TODO(arthur): source files missing everywhere in the repo ...
-# cheap-steal: img2-img13 never committed; img1 has a corrupt JPEG header
-```
-
-Every entry has a reason, and issue #105 tracks getting the originals back. The check is strict about everything else.
-
-When PR #98 was opened, its own dry run on `main` found **92** non-allowlisted failures. That number is the best argument I have for checking build output: the site had been "green" the whole time.
-
-### Step 4: removing noise from the advisory checks
-
-The newest work (open as of this writing) is about trust in the advisory checks. On `main`, `check:images` reported 36 missing refs. 12 of them were inside HTML comments, sections that were hidden on purpose. PR #114 lists those separately as "hidden" so the real count, 24 refs to the missing cheap-steal photos, stands out.
-
-PR #115 repoints the hidden Houdini gallery to the renamed files. Each mapping is proven with matching git blob hashes, so un-hiding the section later just works.
-
-## CI: thirteen workflows, almost no YAML
-
-Every workflow file in `.github/workflows/` is a short caller of a reusable workflow or composite action from [`LLazyEmail/documentation-actions`](https://github.com/LLazyEmail/documentation-actions) ("DA"), the shared CI library I maintain for my documentation sites. A typical caller is about 20 lines:
+PR #117 and PR #122 introduced short-name aliases. A typical caller is the i18n check:
 
 ```yaml
 jobs:
   i18n:
-    uses: LLazyEmail/documentation-actions/.github/workflows/reusable-npm-script-check.yml@v1
+    uses: LLazyEmail/documentation-actions/.github/workflows/reusable-npm-check.yml@v2
     with:
       working-directory: .
       cache-dependency-path: package-lock.json
-      node-version: '24'
+      node-version: '26'
       job-name: Check i18n sync
       run-command: npm run check:i18n
 ```
 
-On pull requests:
-
-| Workflow | Runs | Effect |
+| Workflow file | Shared target (all `@v2`) | What it does |
 | --- | --- | --- |
-| Test deployment | Docusaurus build via DA's `docusaurus-build` action | red on failure |
-| Build image check | build, then `check-build-images.mjs` with the allowlist | red on failure |
-| Format check | `npm run format:check` (Prettier) | red on failure |
-| Typecheck | `npm run typecheck` (`tsc --noEmit`) | red on failure |
-| Markdown lint | markdownlint on README, CHANGELOG, AGENTS, CONTRIBUTING, docs, i18n | red on failure |
-| Link check | lychee, also weekly on a schedule, opening an issue | red on failure |
-| Missing images check | `npm run check:images` | advisory |
-| i18n sync check | `npm run check:i18n` | advisory |
-| Star request comment | one friendly comment on newly opened PRs | — |
+| `test-deploy.yml` | `actions/docusaurus-build` | Builds the site for pull requests to `main` |
+| `check-build-images.yml` | `actions/docusaurus-build` | Builds, then runs `check-build-images.mjs` on PRs and pushes to `main` |
+| `format-check.yml` | `reusable-npm-check` | Prettier |
+| `typecheck.yml` | `reusable-npm-check` | TypeScript |
+| `i18n-check.yml` | `reusable-npm-check` | Advisory English/Ukrainian path check |
+| `missing-images.yml` | `reusable-npm-check` | Advisory source image check |
+| `markdown-lint.yml` | `reusable-markdownlint` | markdownlint on root docs, `docs/`, and `i18n/` |
+| `link-check.yml` | `reusable-link-check` | Lychee on PRs and every Monday; scheduled runs open an issue |
+| `star-request.yml` | `reusable-star-request` | One comment on newly opened PRs |
+| `changelog.yml` | `reusable-changelog` | Regenerates `CHANGELOG.md` on `main` |
+| `docs-index.yml` | `reusable-docs-index` | Regenerates `docs/pages-index.md` when docs change |
+| `deploy.yml` | `reusable-pages-deploy` | Builds and publishes `main` |
+| `auto-rebase-prs.yml` | `reusable-auto-rebase` | Updates open PR branches every six hours |
 
-On `main`: **Update changelog**, **Update docs pages index**, **Deploy**, and **Auto-rebase open PRs** (every six hours).
+AssemBLYA still uses DA for auto-rebase; it hasn't moved to the separate `LLazyEmail/pr-rebase` workflow. Every caller that passes `node-version` passes `'26'`. Most pull-request workflows have path filters, so a docs-only PR doesn't run the type checker. The build image check has no path filter and cancels an older run on the same ref when a new one starts.
 
-Most PR workflows have `paths:` filters. A docs-only PR doesn't run Typecheck, and a script-only PR doesn't run Link check.
+Repository logic stays in npm scripts and `scripts/*.mjs`. DA provides the runner, Node setup, and caching, and contributors can run the same checks locally. Lenient and strict checks are chosen individually: translation paths and source image references are advisory, while build output, formatting, types, and links are strict.
 
-The design decisions behind this:
+### Auto-rebase, then and now
 
-- **One library, many repos.** The same reusable workflows run this site, `fuck-ecoflow`, and the LLazyEmail sites. A fix in DA is released once and picked up by every caller through the `@v1` tag. That's also why callers pin a major tag and not `@main`: a DA change can't break this repo until it is released.
-- **Repo logic stays in npm scripts.** Each check is `npm run something`. DA provides the runner, Node setup and caching, and the repo provides the logic in `scripts/*.mjs`. Contributors run exactly what CI runs.
-- **Advisory vs. strict is a per-check decision.** i18n drift and source-level image refs are advisory. Build output, formatting, types and links are strict.
+Earlier, auto-rebase logs showed lines such as `#108: No update required (state: unstable)`. GitHub reports `unstable` for a PR with failing checks before it reports `behind`, so a PR that was both behind and red was never updated. DA fixed that in v2.0.1 through documentation-actions #137, and AssemBLYA received the fix when it moved to v2.
 
-### A real CI failure from this month
+PR #123 then made skipped work visible. The current caller opts into several DA options that are off by default:
 
-Every open Renovate PR (#107, #108, #110 and #111) and the DA v2 bump (#112) failed **Format check** on one file, `docs/pages-index.md`. The cause took two minutes to find once I looked.
+- `delegate-bot-rebase: true` asks Renovate and Dependabot to rebase their own PRs.
+- `resolve-deleted-on-main: true` accepts the deletion when a PR edits a file that `main` has deleted.
+- `conflict-label: has-conflicts` labels conflicts and adds one comment, and `fail-on-skipped-conflicts: true` turns the run red when it skips a conflicting PR.
+- `report-failing-checks: true` and `failing-checks-label: checks-failing` mark PRs with failing checks.
 
-The generator writes a compact table separator (`| --- | --- | --- |`), and Prettier wants padded columns. The file is regenerated by CI on every docs push, so formatting it once would be undone by the next push.
-
-The right fix was to treat it like `CHANGELOG.md` and add it to `.prettierignore` (PR #113). It's a one-line change that unblocks five PRs. The lesson is the general one: **generated files need to be excluded from every checker that runs on human-written files.** That means formatting, i18n parity (PR #114 does the same for `check:i18n`) and linting.
-
-### Another one: auto-rebase that never rebased
-
-Auto-rebase runs every six hours and updates PR branches that are behind `main`. The logs showed lines like:
-
-```text
-#108: No update required (state: unstable)
-#107: No update required (state: unstable)
-#106: Failed: Conflicts require opt-in rebase-conflicts mode
-```
-
-GitHub reports `mergeable_state: unstable` (failing checks) before it reports `behind`. So a PR that was both behind *and* red was never updated, and it couldn't get green without an update. That deadlock was fixed in DA itself: documentation-actions #137, released in v2.0.1, now compares the branch with its base when the state is `unstable` or `blocked`. It reaches this repo only through the v2 bump (#112), because callers pin a major tag. That's the other half of the shared-library bargain.
+Naming the specific failing checks requires an `AUTO_REBASE_TOKEN` secret; without it, the workflow falls back to GitHub's "unstable" state. Issue #124 is a reminder to add that secret. Rebasing through conflicts is still a manual dispatch with `rebase-conflicts`, which defaults to false. The scheduled auto-rebase runs in the days before this snapshot succeeded.
 
 ## The fork relationship
 
-`LLazyEmail/assemblya` is a fork of `atherdon/assemblya`. Modernization work often lands on the fork first and then comes upstream through "sync" PRs.
+`LLazyEmail/assemblya` is a fork of `atherdon/assemblya`. Much of the modernization work started on that fork and came upstream through sync PRs. PR #106 conflicted on `CHANGELOG.md`, which both sides regenerate. PR #109 superseded it with a merge that kept upstream's generated files; its net file diff was empty, but it made the fork's commits part of upstream history. The lesson remains: if two repositories generate the same file, resolve sync conflicts by regenerating it.
 
-That creates its own problems. PR #106 (fork `main` into upstream `main`) conflicted on `CHANGELOG.md`, which both sides regenerate. It was superseded by #109, a merge that kept upstream's generated files. Its net file diff was empty, but it made the fork's commits part of upstream history, so both sides could sync cleanly afterwards.
+Today the fork has diverged. Comparing the fork's `main` with upstream `main`, the fork is 3 commits ahead and 107 behind. More confusingly, the fork's self-description made its way upstream. `README.md`, `AGENTS.md`, and `CONTRIBUTING.md` in `atherdon/assemblya` all describe the repository as the LLazyEmail fork, and `CONTRIBUTING.md` tells contributors not to open routine docs PRs against upstream `atherdon/assemblya`, the very repository they are reading. GitHub reports `atherdon/assemblya` as not being a fork.
 
-The lesson: if two repos both generate the same file, every sync conflicts on it. Resolve those conflicts by regenerating, never by hand-merging.
+## Current state and remaining gaps
 
-## Design decisions, summarized
+On Node.js 26.14.0, a clean install followed by the build, post-build image check, type check, Prettier, ESLint, and both advisory checks all exited successfully. The latest push-triggered workflow runs on `main`, on 2026-12-06, also succeeded. The build still prints repeated warnings for the twelve missing cheap-steal images and the one corrupt one.
 
-1. **Explicit sidebar over autogenerated.** It costs one file to maintain and gives stable URLs, readable labels, and sections with landing pages.
-2. **Strict links, lenient Markdown images, strict built images.** The build fails on broken internal links. Broken source images only warn, because some assets are lost. The post-build check fails on any *new* broken image and keeps known losses in an allowlist with reasons.
-3. **No Git LFS.** Normal blobs, compressed before commit, at most 15 binary changes per PR.
-4. **Generated files are CI-owned**, and excluded from formatting and parity checks.
-5. **Hide, don't delete.** Unfinished sections go inside HTML comments, and tools are taught to tell hidden from broken.
-6. **Thin workflow callers over a shared library**, pinned to a major version.
+There are **no unit tests on `main`**. `package.json` has no `test` script, and `npm run ci` only runs `npm run build`. Testing consists of building the whole site and running the checker scripts.
+
+Other gaps visible on `main`:
+
+- **Repository identity.** Besides the three maintainer guides, `docusaurus.config.js` sets `organizationName: 'LLazyEmail'` and points edit links and the GitHub navbar link at the fork. `static/llms.txt` lists only English and Ukrainian and links the fork's site.
+- **Placeholder contact links.** Five navbar entries and five footer entries use `#`, and both the navbar email link and one pricing call to action use an empty `mailto:`.
+- **Lint coverage.** `eslint.config.mjs` applies Docusaurus rules to `src/**/*.{js,jsx}` and the two root config files. The React pages are all `.tsx`, so ESLint doesn't cover them; TypeScript does. No workflow runs `npm run lint`. `.markdownlint.json` turns off 41 rules.
+- **Unused script option.** The build image checker reads a `--strict-allowlist` flag but never uses it again. Its usage header also mentions `--strict`, which the code doesn't read. `README.md` describes the command as verifying every `<img>`, although it checks a broader set of references.
+- **Outdated wording.** The step in `check-build-images.yml` is still named "Build Docusaurus (en + uk)", and the same script's missing-build message says to run the build for "both locales".
+- **Legacy files.** `.github/workflows/find-missing-images.sh` is an older image scanner that no workflow calls. The root retains `fix-uk-roadmap-images.patch`, `impart-effort-matrix1.md`, and `junk/` (six files, about 19 MB). Draft PR #132 documents these as retained legacy material rather than deleting them.
+
+The nine open PRs are all mergeable and clean at the time of writing. Five are Renovate updates (#126, #129, #130, #131, #135). The other four are drafts: #132 for legacy artifacts, #133 for script tests and the translation-check fix, #134 for the timeline duplicate and data tests, and #136 for a next-cycle plan.
+
+Of the 44 open issues, the most relevant to the site are recovering original images (#105), reducing image weight (#42), finishing the translation work tracked by the Ukrainian inventories (#54 to #56), the header redesign (#59), the custom-domain roadmap (#44), and the question of whether `development/competitors` is the right place for competitor pages (#70).
 
 ## Lessons learned
 
-**A green build can still be a broken site.** Docusaurus treats a 130-byte text file named `.jpg` as a perfectly good asset. Only checking the built HTML and the actual bytes found the 92 broken images.
+**A green build can still be a broken site.** Docusaurus treats a text file named `.jpg` as an asset. Checking the built HTML and the actual bytes found problems that months of successful builds had hidden.
 
-**Web-UI edits and renames are the main source of drift.** That's not a reason to stop using them, since they're how field knowledge gets in fast. It's a reason to run cheap checks on every push that point at exactly which ref broke.
+**Web-UI edits and renames are the main source of drift.** That's not a reason to stop using them, since they're how field knowledge gets in fast. It's a reason to run cheap checks that point at exactly which reference broke.
 
-**Make advisory checks quiet enough to read.** A report with 36 entries, a third of them false, gets ignored. After teaching the scanner about HTML comments and generated files, every remaining line is a real task.
+**Make advisory checks quiet enough to read.** Before PR #114, `check:images` reported 36 missing references, 12 of them in sections hidden on purpose. Separating those out left a list that meant something. PR #115 then repaired the hidden Houdini gallery so that un-hiding it would show the renamed files.
 
-**Prove every repair from history.** For each renamed image, the fix compared git blob hashes instead of guessing from file names. Where nothing could be proven (the mangled cheap-steal photos), the gap stays open in the allowlist and in an issue, and nothing gets faked.
+**A check is only as complete as its own code.** The translation check returns zero differences today, but it ignores a whole language and loses folder names. The proposed unit tests are the right next step.
 
-**Small PRs scale better than big ones, even for binaries.** The 15-files-per-PR cap made every image PR reviewable in the GitHub UI and easy to revert on its own.
+**Prove every repair.** Where an original image couldn't be recovered, the gap stays in the allowlist and in an issue. Nothing gets faked.
 
-## What's next
+## Design decisions, summarized
 
-The open work is visible in the issue tracker:
+1. **Explicit sidebar over autogenerated.** One file to maintain, with stable URLs and landing pages for each section.
+2. **Strict links, lenient Markdown images, strict built images.** Known missing assets live in an allowlist with reasons.
+3. **No Git LFS.** Normal blobs, compressed before commit, changed in small PRs.
+4. **Generated files are CI-owned** and excluded from formatting and translation checks.
+5. **Hide, don't delete.** Unfinished sections go inside HTML comments, and tools distinguish hidden references from broken ones.
+6. **Thin workflow callers over a shared library,** all on `documentation-actions@v2`.
 
-- restore the cheap-steal and model-222 originals (#105);
-- finish translations flagged in the i18n inventories (#54 to #56);
-- a header redesign (#59);
-- the custom-domain launch roadmap (#44);
-- a 30-step plan for a brand presentation and Instagram lead generation (#45).
-
-On the engineering side, the next steps are moving to `documentation-actions@v2` and making `check:images` strict once the remaining refs are resolved.
-
-If you maintain a small documentation site with lots of photos, a "check the build output" step is the cheapest insurance you can buy.
+If you maintain a small documentation site with lots of photos, checking the build output is one of the cheapest insurance policies you can buy.
