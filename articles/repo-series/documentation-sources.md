@@ -1,34 +1,109 @@
 # Sources: documentation article
 
-All facts in [`documentation.md`](./documentation.md) come from these files, PRs and queries. Measured on 16 November 2026 (Kyiv time) at `main` = `6be6911f`.
+All facts in [`documentation.md`](./documentation.md) come from these files, PRs, issues and commands. Measured on 29 December 2026 (Kyiv time) at `LLazyEmail/documentation` `main` = [`e09928c`](https://github.com/LLazyEmail/documentation/commit/e09928c66ed585aa168d0d72660b5ee57db4305c) ("Merge pull request #392 from LLazyEmail/ci/da-short-aliases", 2026-11-21 10:45 +0200). History of the October–November 2026 reorganization is carried over from the first version of the article, written on 16 November 2026 at `main` = `6be6911f`, and re-checked where noted.
+
+Security note: this article does not reproduce any credential values. The credentials topic is covered only at the level of commits, dates and issue #388.
 
 ## Repository
 
-- Repo: https://github.com/LLazyEmail/documentation · site: https://docs.llazyemail.com
-- First commits: 2022-05-01 (`9f90ff18 init`, `b728fd3f add configs`, `5af2bb15 add deploymentBranch`); 974 commits on `main`; non-merge commits per year from `git log --no-merges --format=%ad --date=format:%Y` (2022: 349, 2023: 249, 2025: 7, 2026: 146)
-- Sizes: `find docs -name '*.md*' | wc -l` (80), `ls blog | wc -l` (25 entries)
-- PR counts since 2026-10-25: `gh pr list --state merged --search "created:>=2026-10-25"` (83) and `--state closed … is:unmerged` (74)
+- Repo: https://github.com/LLazyEmail/documentation · configured site URL `https://docs.llazyemail.com` (`docusaurus.config.js`, `gh-pages:CNAME`)
+- HEAD: `git log -1 --format='%H %ci %s'` → `e09928c66ed585aa168d0d72660b5ee57db4305c`
+- Commits: `git rev-list --count HEAD` → 988; `git log --merges --oneline | wc -l` → 230
+- Commits per year (all commits): `git log --format=%ad --date=format:%Y | sort | uniq -c` → 2022: 487, 2023: 249, 2025: 7, 2026: 245
+- Non-merge commits per year (first article's method): 2022: 349, 2023: 249, 2025: 7, 2026: 153
+- First commits: `git log --reverse` → `9f90ff18` 2022-05-01 `init`, `b728fd3f add configs`, `5af2bb15 add deploymentBranch`
+- Changes since `6be6911f`: `git diff --stat 6be6911f HEAD` → 14 files, +421/−8 (workflows, README, plan banners, `accesses.md`, `docs/generator/template-packages/*`, `docs/modules-index.md`, `docs/getting-started.md`)
+- Non-merge commits after 16 November: `git log --since=2026-11-16 --no-merges` → `ecded01a` (short pages-deploy name), `586eeecd` (short-name aliases)
+- PR counts: `gh pr list --state merged --search "created:>=2026-10-25"` → 90; `--state closed --search "created:>=2026-10-25 is:unmerged"` → 74. All PRs: 231 merged, 107 closed, 7 open. Issues: 20 open, 31 closed.
 
-## Files quoted or described
+## Toolchain and configuration
 
-- Agent rules: https://github.com/LLazyEmail/documentation/blob/main/AGENTS.md, https://github.com/LLazyEmail/documentation/blob/main/CLAUDE.md
-- Merge plan: https://github.com/LLazyEmail/documentation/blob/main/MERGE_ORDER.md (81 linked PRs: 36 merged, 45 closed)
-- Reorg plan: https://github.com/LLazyEmail/documentation/blob/main/REORG_ORDER.md (40 linked PRs: 39 merged, 1 closed) and issue #342: https://github.com/LLazyEmail/documentation/issues/342
-- Redirect map: https://github.com/LLazyEmail/documentation/blob/main/redirects/reorg-map.js (46 entries)
-- Config (`onBrokenLinks: 'throw'`, client-redirects, local search, `future`): https://github.com/LLazyEmail/documentation/blob/main/docusaurus.config.js
-- Archive policy: https://github.com/LLazyEmail/documentation/blob/main/archive/README.md
-- Workflows: https://github.com/LLazyEmail/documentation/tree/main/.github/workflows (test-deploy, deploy, build-images, codeql)
-- Shared workflows: https://github.com/LLazyEmail/documentation-actions (reusable-docusaurus-test-deploy, reusable-docusaurus-pages-deploy with peaceiris and Pages-artifact paths)
-- `accesses.md` history: `git log -- accesses.md` (created 2022-08-30 `d6ec0545`; annotated 2026-10-29 `005635df`)
+- [`package.json`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/package.json): Docusaurus packages `3.10.2`, `engines.node >=22.0`; scripts `typecheck` (`tsc`), `ci:typecheck` (`tsc --noEmit`), `docs:lint` (placeholder `echo`); no `test` script
+- Installed versions: `npm ls @docusaurus/core @docusaurus/faster @easyops-cn/docusaurus-search-local react typescript` → core 3.10.2, faster 3.10.2, react 18.3.1, typescript 5.6.3
+- [`docusaurus.config.js`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/docusaurus.config.js): `onBrokenLinks: 'throw'`, `onBrokenMarkdownLinks: 'warn'`, `future.v4`, `trailingSlash: false`, `deploymentBranch: 'gh-pages'`, local search theme, client-redirects plugin spreading `./redirects/reorg-map`, navbar/footer links
+- [`sidebars.js`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/sidebars.js): autogenerated `tutorialSidebar`, IA map comment for #342
+- Category positions: `find docs -name _category_.json` (23 files) and their `position` values
+- [`.nvmrc`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/.nvmrc), [`.node-version`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/.node-version) → `22`; [`tsconfig.json`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/tsconfig.json) extends `@docusaurus/tsconfig`; [`renovate.json`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/renovate.json); [`.lychee.toml`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/.lychee.toml); [`.markdownlint.json`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/.markdownlint.json)
+- [`src/css/custom.css`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/src/css/custom.css) (47 lines): Infima primary colors, IBM Plex font families
 
-## Pull requests
+## Content layout
 
-- Stale Renovate PRs (open, conflicting): #198, #200, #202, #205, #208, #209, #211, #215
-- #385 security: redact plaintext passwords from accesses.md (draft): https://github.com/LLazyEmail/documentation/pull/385
-- #386 docs: mark MERGE_ORDER.md / REORG_ORDER.md as completed history (draft): https://github.com/LLazyEmail/documentation/pull/386
-- #384 chore(ci): bump documentation-actions to v2 (draft, separate workstream)
+- `docs/`: `find docs -type f | wc -l` → 107; `find docs -name '*.md' | wc -l` → 84; 23 `_category_.json`
+- Top-level sections: `docs/generator/` (12 files), `docs/react-design-system/` (12), `docs/templates/` (19), `docs/improvements/` (13), `docs/markdown-to-email/` (11), `docs/email-templates/` (5), `docs/website/` (5), `docs/business-development/` (4), `docs/devops/` (4), `docs/project-diagram/` (4), `docs/research/` (3), `docs/archive/` (2), `docs/organization/` (2), plus root pages (`intro.md`, `getting-started.md`, `glossary.md`, `pages-index.md`, `modules-index.md`, `community-links.md`, `contributing.md`, `changelog.md`, `awesome-email-marketing.md`)
+- Legacy copies: `docs/React-Design-System/index.md`, `docs/React-Design-System/table-repository.md` (`git ls-tree -r HEAD --name-only | grep 'React-Design-System/'`)
+- Front-matter ids and slugs: `grep -rn "^id:\\|^slug:" docs`, e.g. `docs/react-design-system/react-todo-tasks.md` (`id: react-tasks`), `docs/devops/ivan.md` (`slug: /tasks`), `docs/improvements/entities.md` (`slug: /entitie`), `docs/intro.md` (`slug: /`), `docs/archive/index.md` (`slug: /archive`)
+- Duplicate id: `grep -rho 'id: [^ ]*' docs --include=*.md | sort | uniq -d` → `id: react-main`
+- `blog/`: 22 dated posts from 2022 (`ls blog/2* | wc -l`), `blog/archive.md`, `blog/authors.yml`, `blog/tags.yml` (25 entries total); 13 posts tagged `[hola, docusaurus]`
+- [`archive/`](https://github.com/LLazyEmail/documentation/tree/e09928c66ed585aa168d0d72660b5ee57db4305c/archive): 14 files; [`archive/README.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/archive/README.md)
+- [`docs/improvements/errror-handle.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/docs/improvements/errror-handle.md): legacy typo stub (quoted)
+- [`docs/generator/template-packages/`](https://github.com/LLazyEmail/documentation/tree/e09928c66ed585aa168d0d72660b5ee57db4305c/docs/generator/template-packages): `index.md`, `render-template.md`, `template-runtime-display.md`, `generate-template.md`, added by [#390](https://github.com/LLazyEmail/documentation/pull/390) (merged 2026-11-17)
+- [`src/pages/index.tsx`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/src/pages/index.tsx), [`src/pages/404.tsx`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/src/pages/404.tsx), [`src/components/MetricsStrip/index.tsx`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/src/components/MetricsStrip/index.tsx), [`src/components/HomepageFeatures/index.tsx`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/src/components/HomepageFeatures/index.tsx), `src/components/RelatedResources/`, [`static/api/v1/README.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/static/api/v1/README.md), `static/templates/` (11 sample HTML files)
+
+## Redirects
+
+- [`redirects/reorg-map.js`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/redirects/reorg-map.js): `node -e 'console.log(require("./redirects/reorg-map.js").length)'` → 45 entries, 45 distinct `from` values. (`grep -c "from:"` returns 46 because the commented-out future entry also contains `from:`. The first version of the article said 46.)
+- Last change: `git log -- redirects/reorg-map.js` → `4029bcc5` 2026-11-04 "docs: add consolidated reorg redirects map"; unchanged since `6be6911f`
+
+## Rules, plans and agent docs
+
+- [`AGENTS.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/AGENTS.md): reorganization conventions (quoted), "Don't" list, stale layout note "(legacy) workflows pending documentation-actions adoption", stale "Ignore stale Renovate PRs #198–#218" line
+- [`CLAUDE.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/CLAUDE.md)
+- [`MERGE_ORDER.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/MERGE_ORDER.md): "Status 2026-11-16: completed, kept as history"; 36 merged, 45 closed
+- [`REORG_ORDER.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/REORG_ORDER.md): "completed, kept as history"; 39 merged, 1 closed; tracking issue [#342](https://github.com/LLazyEmail/documentation/issues/342) (closed)
+- [`README.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/README.md): "CI / GitHub Actions" table; [`CHANGELOG.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/CHANGELOG.md); [`SECURITY.md`](https://github.com/LLazyEmail/documentation/blob/e09928c66ed585aa168d0d72660b5ee57db4305c/SECURITY.md)
+
+## Workflows
+
+- [`.github/workflows/`](https://github.com/LLazyEmail/documentation/tree/e09928c66ed585aa168d0d72660b5ee57db4305c/.github/workflows): `build-images.yml` (7 lines), `test-deploy.yml` (17), `deploy.yml` (23), `codeql.yml` (43); 90 lines total
+- Callers: `reusable-image-check.yml@v2`, `reusable-test-deploy.yml@v2`, `reusable-pages-deploy.yml@v2` (peaceiris, `peaceiris-cname: docs.llazyemail.com`)
+- At `6be6911f` the callers were `reusable-build-image-check.yml@v1`, `reusable-docusaurus-test-deploy.yml@v1`, `reusable-docusaurus-pages-deploy.yml@v1` (`git diff 6be6911f HEAD -- .github`)
+- v2 migration PRs: [#384](https://github.com/LLazyEmail/documentation/pull/384) (merged 2026-11-17), [#391](https://github.com/LLazyEmail/documentation/pull/391) (merged 2026-11-18), [#392](https://github.com/LLazyEmail/documentation/pull/392) (merged 2026-11-21)
+- No `auto-rebase-prs.yml` on `main`. pr-rebase extraction (27 December 2026): https://github.com/LLazyEmail/pr-rebase
+- Latest `main` runs: `gh run list --branch main` → Deploy to GitHub Pages success on `e09928c6` (2026-11-21); weekly CodeQL success, latest 2026-12-23. Deploy check runs: "Deploy via peaceiris" success, Pages-artifact jobs skipped
+- `gh-pages`: `git log origin/gh-pages -1` → `6234cf0b` "deploy: e09928c6…" (2026-11-21)
+- Pages settings: `gh api repos/LLazyEmail/documentation/pages` → status `built`, source `gh-pages` `/`, cname `docs.llazyemail.com`, `https_enforced: false`
+- Live check (29 December 2026, from the box): `curl -sI https://llazyemail.github.io/documentation/` → 301 to `http://docs.llazyemail.com/`; `curl http://docs.llazyemail.com` → empty reply; `curl https://docs.llazyemail.com` → TLS unexpected EOF
+- Branch protection: `gh api repos/LLazyEmail/documentation/branches/main/protection` → "Branch not protected"
+
+## Build and typecheck on main
+
+- `npm ci && npm run build` (Node 24.24.0): exit 0, `[SUCCESS] Generated static files in "build"`; `find build -name '*.html' | wc -l` → 187
+- Broken anchors: `grep -c 'Broken anchor on source' ` → 5 pages; `grep -c -- '-> linking to'` → 29 anchors (`/docs/improvements`, `/docs/markdown-to-email/generator/error-handling`, `/docs/project-diagram/project-diagram-packages`, `/docs/react-design-system/react-tasks`, `/docs/tasks`)
+- Blog warnings: 19 "authors used … are not defined", 18 undefined-tag warnings, 1 deprecated `id` header (`2022-09-12-Cool-Newsletters-for-developers-Part-3.md`)
+- `npm run ci:typecheck` → 14 `error TS` lines (`archive/code-samples/templates-improvements/TSFactory.ts`, `factory.ts`, `src/pages/404.tsx`, `src/pages/index.tsx`)
+- Sidebar duplicates: built `build/docs/getting-started.html` sidebar contains both `/docs/react-design-system` and `/docs/React-Design-System` labeled "React Design System"
+- `build/sitemap.xml` lists `/docs/React-Design-System` and `/docs/React-Design-System/Table%20repository`
+- Resurrection history: `e9444a52` 2026-11-03 rename `React-Design-System` → `react-design-system`; merge commits `2b711ccf` (#349) and `c28b3009` (#351) on 2026-11-04 re-add `docs/React-Design-System/table-repository.md` and `docs/React-Design-System/index.md` (`git show c28b3009 --stat`)
+
+## Security (high level only)
+
+- `accesses.md` history: `git log -- accesses.md` → `d6ec0545` 2022-08-30 created; `005635df` 2026-10-30 annotated with warning; `f262e8b3` 2026-11-16 redacted ([#385](https://github.com/LLazyEmail/documentation/pull/385), merged)
+- [#388 Rotate Indie Hackers and DEV passwords leaked in git history](https://github.com/LLazyEmail/documentation/issues/388): open, created 2026-11-16, 0 comments
+- Code scanning: `gh api repos/LLazyEmail/documentation/code-scanning/alerts?state=open` → 1 open alert, `js/malformed-html-id` in `static/templates/amazon.html`
+- Dependabot alerts: API reports "Dependabot alerts are disabled for this repository"
+
+## Open pull requests (all drafts, MERGEABLE/CLEAN, checks green)
+
+- [#394](https://github.com/LLazyEmail/documentation/pull/394) docs: pipeline and gallery page, modules index note (2026-12-11)
+- [#395](https://github.com/LLazyEmail/documentation/pull/395) docs: clarify archived project-diagram indx.md legacy status (2026-12-19)
+- [#396](https://github.com/LLazyEmail/documentation/pull/396) fix: make ci:typecheck pass (exclude archive samples, React.JSX.Element) (2026-12-19)
+- [#397](https://github.com/LLazyEmail/documentation/pull/397) docs: fix 29 broken table-of-contents anchors (2026-12-19)
+- [#398](https://github.com/LLazyEmail/documentation/pull/398) test: add node:test checks for the reorg redirect map (2026-12-19)
+- [#399](https://github.com/LLazyEmail/documentation/pull/399) docs: add next-cycle execution plan (2026-12-28)
+- [#400](https://github.com/LLazyEmail/documentation/pull/400) docs: add cross-repo next-cycle execution index (2026-12-28)
+- Source: `gh pr list --state open` and `gh pr view <n> --json files,statusCheckRollup,mergeStateStatus,body`
+
+## Closed Renovate pull requests
+
+- #198, #200, #202, #205, #208, #209, #211, #215: all `CLOSED` on 2026-11-16 between 20:38:50 and 20:39:07 UTC (`gh pr view <n> --json state,closedAt`)
+
+## Open issues mentioned
+
+- [#393 Add a Pipeline page and link the live gallery](https://github.com/LLazyEmail/documentation/issues/393)
+- Older content issues: #131, #154, #192 (open)
 
 ## Upstream
 
 - Docusaurus client redirects plugin: https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-client-redirects
 - Local search plugin: https://github.com/easyops-cn/docusaurus-search-local
+- Shared workflows: https://github.com/LLazyEmail/documentation-actions
