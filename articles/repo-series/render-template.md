@@ -20,7 +20,7 @@ Anyone who has generated HTML email at scale knows the moment. A batch job rende
 
 The underlying issue is that most template code is a single opaque function: data in, a long string out. When it breaks you get either an exception that stops the whole batch or, worse, a silently wrong string.
 
-[render-template](https://github.com/LLazyEmail/render-template) is our answer to that, and it is small. The whole runtime is about 450 lines of TypeScript across twelve files, with zero runtime dependencies. It does four things:
+[render-template](https://github.com/LLazyEmail/render-template) is our answer to that, and it is small. The whole runtime is 456 lines of TypeScript across twelve files, with zero runtime dependencies. It does four things:
 
 1. Splits a template into **named parts** plus one **compose** step.
 2. Runs the parts in order and records a **trace row** for each one.
@@ -163,6 +163,26 @@ With the contract, the trace says `status: 'error'` and `part "hero" returned ob
 
 The same rule applies to compose: if compose returns a non-string, that is a compose error.
 
+## A part named `__proto__`
+
+Part ids are plain strings, and validation does not ban names that collide with keys on `Object.prototype`. One of those names, `__proto__`, used to lose its HTML.
+
+After each part ran, `renderTemplate` stored its HTML in a map that `compose` receives, keyed by part id. Until December 2026 that map was an ordinary object literal, `{}`. On an ordinary object, assigning to the key `__proto__` does not create a property. It goes through the `__proto__` setter inherited from `Object.prototype`, and that setter ignores string values. So the part's HTML was silently dropped. When `compose` then read `rendered['__proto__']`, it got `Object.prototype` itself, an object. I rebuilt `main` as it stood on 16 November 2026 (`183deda`) and rendered a template with a part `__proto__` returning `<b>proto</b>` and a part `a` returning `A`, joined by `compose`. The result was `[object Object]A`. The trace still marked the `__proto__` part as `ok`, because the part itself had returned a string. The string-only contract never saw the problem, because the loss happened after the check.
+
+[PR #54](https://github.com/LLazyEmail/render-template/pull/54) (commit `8ebd5a4`, merged 21 December 2026) fixed it with one line in `src/api/render.ts`:
+
+```ts
+  // Null prototype so a part id like "__proto__" is stored as an own key
+  // instead of hitting the inherited Object.prototype.__proto__ setter.
+  const rendered: Record<string, string> = Object.create(null) as Record<string, string>;
+```
+
+A map created with `Object.create(null)` has no prototype, so there is no inherited setter and `__proto__` becomes an ordinary own key. Running the same template against current `main` (`5faa044`), `compose` sees `__proto__` as an own key holding a string, and the HTML is `<b>proto</b>A`.
+
+`docs/architecture.md` explains why only this one name broke: other prototype-named ids such as `constructor`, `toString`, `valueOf` and `hasOwnProperty` worked before the fix too, because assigning to them creates an own data property. The same PR added `test/render-edge-cases.test.ts`, which pins the fix. One test checks that `compose` receives `__proto__` as an own key and that the map's prototype is not `Object.prototype`. Another checks that a failed `__proto__` part contributes `''` in `collect` mode, and a third checks that `defineTemplate` accepts part ids `constructor` and `__proto__`.
+
+One thing to know if you install the package: the latest published release is still 0.3.0 from 8 October 2026, which predates this fix. The patch release that ships it, 0.3.1, is queued in draft PR #60 (see "What's next" below).
+
 ## Slots: caller-supplied fragments
 
 Sometimes the caller, not the template author, owns a fragment: a footer per brand, an unsubscribe block, a tracking pixel. Those are **slots**. A slot is either a string or a function of the same context:
@@ -218,7 +238,7 @@ The runtime keeps no module-level state. There is no cache, no registry and no g
 
 - **Determinism.** Same template and props give the same HTML, so snapshot tests of generated email are meaningful.
 - **Parallel safety.** Two renders cannot interfere, which matters when `renderMany` runs in a worker pool or a serverless function.
-- **Easy testing.** Every helper is a pure function, which is how the test suite reaches 100% line, function and statement coverage.
+- **Easy testing.** Every helper is a pure function, which is how the test suite reaches 100% coverage on statements, branches, functions and lines.
 
 ## Engineering choices
 
@@ -230,7 +250,7 @@ The runtime keeps no module-level state. There is no cache, no registry and no g
 
 ### Coverage thresholds
 
-`vitest.config.ts` sets thresholds of 95% for lines, functions and statements and 90% for branches, and the guidance is to add tests rather than lower the bar or exclude source. The suite has 35 tests across five files. Until recently CI ran `npm test`, which never checks coverage, so nothing actually enforced the bar. A small PR (#42) switches CI to `npm run test:coverage` and covers the last uncovered branch (a `null` slot value), taking branches to 100%.
+`vitest.config.ts` sets thresholds of 95% for lines, functions and statements and 90% for branches, and the guidance is to add tests rather than lower the bar or exclude source. [PR #42](https://github.com/LLazyEmail/render-template/pull/42), merged on 16 November 2026, switched the Build workflow from `npm test` to `npm run test:coverage` and covered the last uncovered branch (a `null` slot value), taking branches to 100%. Since then the suite has grown from 35 tests in five files to **163 tests in nine files**: `diagnostics-and-slots` (49), `render-edge-cases` (48), `helpers` (26), `renderTemplate` (19), `errors`, `examples` and `validation` (5 each), `renderMany` (4) and `trace` (2). On `5faa044`, `npm run test:coverage` passes all 163 with 100% statements, branches, functions and lines.
 
 ### Build and packaging
 
@@ -238,7 +258,32 @@ tsup emits ESM (`dist/index.js`) and CommonJS (`dist/index.cjs`); `tsc -p tsconf
 
 The package goes to **GitHub Packages**, not npmjs. Publishing happens in `publish.yml` when a GitHub Release is published: it checks out the release tag, typechecks, tests, builds, sets the version from the tag name, and runs `npm publish` with the workflow's `GITHUB_TOKEN`. Releases so far are 0.1.0 (4 October 2026), then 0.2.0 and 0.3.0 (both 8 October).
 
-There is a wrinkle worth knowing about. `package.json` has `"prepare": "npm run build"`, added in the commit "build: produce dist on git install". template-runtime-display currently depends on this package as `github:LLazyEmail/render-template#0.3.0`, a Git dependency, and npm runs `prepare` when installing from Git. That works, but it means every consumer install compiles TypeScript. The consumer's own README says to prefer a published version when possible, to reduce install fragility. Moving consumers to the registry package is on the list.
+There used to be a wrinkle worth knowing about. `package.json` has `"prepare": "npm run build"`, added in the commit "build: produce dist on git install". template-runtime-display used to depend on this package as `github:LLazyEmail/render-template#0.3.0`, a Git dependency, and npm runs `prepare` when installing from Git, so every consumer install compiled TypeScript. That is resolved now: template-runtime-display's `package.json` depends on `"@llazyemail/render-template": "^0.3.0"`, and its README says it moved to the published package from GitHub Packages, which ships a prebuilt `dist/`, so nothing is compiled on install. The `prepare` script is still there for anyone who installs straight from Git.
+
+### Changesets for versioning and releases
+
+[PR #58](https://github.com/LLazyEmail/render-template/pull/58), merged on 28 December 2026, added [Changesets](https://github.com/changesets/changesets), the same release setup `generate-template` uses. Before that, a release meant publishing a GitHub Release by hand so that `publish.yml` would publish the package.
+
+Now the flow is:
+
+1. In the PR that changes the package, add a changeset: run `npm run changeset` and commit the generated `.changeset/*.md` file, or run **Actions → Add changeset** (`add-changeset.yml`), which writes the fragment and opens a PR with it.
+2. After that PR merges to `main`, **Version packages** (`changesets.yml`, using `changesets/action` v2.2.0) opens or updates a **Version packages** PR that bumps `package.json`, the lockfile and `CHANGELOG.md`.
+3. Merge the **Version packages** PR. The same workflow then runs `npx changeset publish`, which publishes to GitHub Packages with the built-in `GITHUB_TOKEN`, pushes the `v<version>` tag and creates the GitHub Release from `CHANGELOG.md`.
+
+`.changeset/README.md` explains why publishing moved: releases created with `GITHUB_TOKEN` do not fire the `release: published` event, so `publish.yml` would not run for them. `publish.yml` is still there for GitHub Releases published by hand and for manual runs, including a dry run.
+
+There is one wrinkle right now. The only changeset on `main`, `.changeset/tender-friends-guess.md`, is empty on purpose, because #58 only set up the tooling. The **Version packages** run after #58 merged logged `All changesets are empty. Not creating PR`, so no release has been cut through Changesets yet.
+
+### Runnable examples and two guides
+
+Four merged PRs in December 2026 added documentation and tests without changing the public API:
+
+- [#52](https://github.com/LLazyEmail/render-template/pull/52) added direct unit tests for the exported helpers and helper usage examples in the README.
+- [#53](https://github.com/LLazyEmail/render-template/pull/53) added `examples/`: four plain ES modules that import the built package from `../dist/index.js`. `01-basic-render.mjs` renders one template and prints its HTML and part trace, `02-render-many.mjs` runs `renderMany` over three jobs with `onError: 'collect'`, `03-error-modes.mjs` compares `throw` and `collect` for a failing part, and `04-dynamic-slots.mjs` shows `defineTemplate`, `slot`/`hasSlot`, function and string slots, and a missing slot. `test/examples.test.ts` runs every example with `node` and checks that it exits cleanly and prints the expected output, so a change in `src/` that breaks an example fails `npm test`. The examples are not in the published package, because `files` lists only `dist`, `README.md` and `LICENSE`.
+- [#54](https://github.com/LLazyEmail/render-template/pull/54) added `docs/architecture.md`, which walks through the module layout, public API, rendering pipeline, the `rendered` map, `defineTemplate`, slot resolution, trace states, error modes, `renderMany` and immutability, plus the edge-case tests and the `__proto__` fix described above.
+- [#55](https://github.com/LLazyEmail/render-template/pull/55) added `docs/slots-and-diagnostics.md`, a practical guide to slot contracts, fallback behavior, dynamic slot functions, overrides, error modes, inspecting traces, `RenderError` and batching with `renderMany`, with `test/diagnostics-and-slots.test.ts`.
+
+I ran all four examples against `dist/` built from `5faa044`, and each exited cleanly.
 
 ### A sandbox that renders real files in CI
 
@@ -260,7 +305,9 @@ The repositories have strict ownership rules, written down in each README and in
 
 The repository was created on 3 October 2026. The first day was a cleanup of an uploaded prototype: a few files had double extensions (`types.ts.ts`, `trace.ts.ts`), and Node 18 and 20 were dropped so CI could pass on 22. The next days added GitHub Packages publishing and exported the helpers (0.1.0).
 
-The week of 7 October was the real design work. The monolithic `renderTemplate` was split into `helpers/*` (validation, context, slot, trace, html), test coverage was ported and expanded, `render` and `renderMany` moved into `src/api`, and the old render path was dropped. That shipped as 0.2.0 and 0.3.0. After that came documentation (the string-only contract in AGENTS.md, GitHub Packages install instructions), the sandbox workflow, and keeping the shared action pinned as it moved from v2 to v3. Today the history has 105 commits, a good share of them Renovate updates.
+The week of 7 October was the real design work. The monolithic `renderTemplate` was split into `helpers/*` (validation, context, slot, trace, html), test coverage was ported and expanded, `render` and `renderMany` moved into `src/api`, and the old render path was dropped. That shipped as 0.2.0 and 0.3.0. After that came documentation (the string-only contract in AGENTS.md, GitHub Packages install instructions), the sandbox workflow, and keeping the shared action pinned as it moved from v2 to v3. In mid-November, #42 made CI enforce the coverage thresholds, and #43 and #44 documented the API and the CI workflows in the README.
+
+December brought the next round. On 21 December, #52 added helper tests, #53 the runnable examples, #54 the architecture guide and the `__proto__` fix, and #55 the slots and diagnostics guide. The `__proto__` fix is the only runtime change since 0.3.0. On 28 December, #57 moved the sandbox workflow's shared action to email-template-workflows v3.1.1, and #58 added Changesets. As of 29 December 2026, `main` is at `5faa044` and the history has 128 commits, a good share of them Renovate updates.
 
 ## Design decisions, summarized
 
@@ -285,6 +332,15 @@ The week of 7 October was the real design work. The monolithic `renderTemplate` 
 6. **Thresholds only count if CI enforces them.** A coverage bar in a config file that no job checks is a wish, not a rule.
 7. **Keep the bottom layer boring.** Every feature that does not belong here has a better home one layer up, and the AGENTS file says so.
 8. **Smoke-test the built artifact.** Unit tests against `src/` will not catch a broken `dist/`; a sandbox that renders real files will.
+
+## What's next
+
+Four draft PRs are open in render-template, and none of them is merged yet:
+
+- [#60](https://github.com/LLazyEmail/render-template/pull/60) adds `.changeset/fix-proto-part-id.md`, a patch changeset for the `__proto__` fix. Merging it should make **Version packages** open the version PR, and merging that PR publishes 0.3.1. The empty changeset from #58 stays as it is and is consumed together with the new one.
+- [#61](https://github.com/LLazyEmail/render-template/pull/61) adds `.github/workflows/auto-rebase-prs.yml`, which calls the shared `LLazyEmail/pr-rebase` reusable workflow pinned to v1.0.0, so open PRs that fall behind `main` get updated automatically.
+- [#59](https://github.com/LLazyEmail/render-template/pull/59) adds a next-cycle execution plan in `docs/plans/`.
+- [#27](https://github.com/LLazyEmail/render-template/pull/27) adds an xAI code review workflow.
 
 ## Try it
 
