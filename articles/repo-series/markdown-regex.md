@@ -10,7 +10,7 @@ repo: https://github.com/LLazyEmail/markdown-regex
 
 # Twenty-Two Regexes and a Lot of Lessons: How markdown-regex Works
 
-*Part of a series on the repositories behind LLazyEmail. This one is about the smallest package we publish to npm, and why a small package still needs grown-up engineering.*
+*Part of a series on the repositories behind LLazyEmail. This one is about the smallest package we publish to npm, and why a small package still needs grown-up engineering. Updated on 29 December 2026 for version 2.2.14 (`main` at `bd20290`).*
 
 ---
 
@@ -39,13 +39,13 @@ So the design question was never "how do we parse Markdown with regex?" It was "
 
 ## A short history in three eras
 
-The git history (889 commits on `main`) splits cleanly into three periods.
+The git history (1,040 commits on `main`) splits cleanly into three periods.
 
 **2021–2022: the JavaScript era.** 356 commits, most of them Renovate bumping a Babel and Rollup toolchain. The patterns lived in `src/tags/`, `src/lists/` and flat files like `src/tags.js`. A runtime dependency on Node's `os` module picked `\n` or `\r\n` at load time, which baked the host's newline into every regex and forced the bundle to carry polyfills. Versions 1.0 to 1.2.6 shipped this way; 1.2.6 is dated 22 November 2022.
 
 **2023–2025: quiet.** Nine commits in three years. The package kept working for markdown-to-email and roughly a thousand downloads a year, but the tooling rotted around it.
 
-**2026: the rewrite.** 221 commits since September. Version 2.0.0 (11 September 2026, release title "Full rewamp to typescript") moved the source to TypeScript and tsup, renamed `REGEXP_EM` to `REGEXP_ITALIC`, deleted the hand-written `.d.ts` that had drifted from the real exports, and collapsed dozens of tiny legacy test folders into a real suite. 2.1.0 and 2.1.1 followed on 29 September. In November the repo became a pnpm + Turborepo monorepo and gained frontmatter, custom blocks, a CLI, real-world fixtures and Changesets. That work is versioned as 2.2.0.
+**2026: the rewrite.** 309 commits this year: 20 in March, which added tests and modularized the code, and 289 since September. Version 2.0.0 (11 September 2026, release title "Full rewamp to typescript") moved the source to TypeScript and tsup, renamed `REGEXP_EM` to `REGEXP_ITALIC`, deleted the hand-written `.d.ts` that had drifted from the real exports, and collapsed dozens of tiny legacy test folders into a real suite. 2.1.0 and 2.1.1 followed on 29 September. In November the repo became a pnpm + Turborepo monorepo and gained frontmatter, custom blocks, a CLI, real-world fixtures and Changesets. That work is versioned as 2.2.0, which reached npm on 17 November. Fourteen patch releases followed; 2.2.14 was published on 28 December.
 
 ## Architecture
 
@@ -59,7 +59,7 @@ Every regex literal lives in `packages/core/src/patterns/`, split by kind:
 | `inline.ts` | links, images, strong, italic, strikethrough, inline code, quotes, paragraphs, line breaks (10) |
 | `cleanup.ts` | empty `<ul>`, `<ol>`, `<blockquote>` merges for generated HTML (3) |
 
-The old folders (`src/tags/`, `src/lists/`, `src/code/`, `src/html/`) still exist, but they only re-export from `patterns/`, so older deep imports keep compiling. A dedicated test, `tests/patterns-source-of-truth.test.ts`, guards that rule.
+The old folders (`packages/core/src/tags/`, `lists/`, `code/` and `html/`) still exist, but they only re-export from `patterns/`, so older deep imports keep compiling. A dedicated test, `tests/patterns-source-of-truth.test.ts`, guards that rule. `docs/patterns-reference.md` lists every exported pattern, and another test, `tests/exports-and-helpers.test.ts`, fails if that reference drifts from the exported source or flags.
 
 Each pattern carries JSDoc with its capture groups, one matching example and one non-matching example. Here is the link pattern as it ships:
 
@@ -98,7 +98,7 @@ import { REGEXP_EMPTY_UL } from 'markdown-regex/cleanup';
 const { extractLinks } = require('markdown-regex');
 ```
 
-Why split into packages at all if nobody installs them separately? Boundaries. The frontmatter parser should not be able to reach into core internals, and Turborepo can cache and run `build`, `test`, `lint` and `typecheck` per package. CI uses `turbo run … --filter=...[origin/main]` so a PR only rebuilds what it touched.
+Why split into packages at all if nobody installs them separately? Boundaries. The frontmatter parser should not be able to reach into core internals, and Turborepo can cache and run `build`, `test`, `lint` and `typecheck` per package. CI uses `turbo run … --filter=...[origin/main]` so a PR only rebuilds what it touched. It runs on Node 20, 22 and 24 with pnpm 12.31.0 (the package itself supports Node 20+), builds with tsup 9, and finishes with coverage gates, including an 80% threshold for the core package. `docs/subpaths-and-packaging.md` and `tests/subpaths-and-packaging.test.ts` document and check how each entry point resolves.
 
 ## Using it
 
@@ -140,6 +140,8 @@ extractLinks(md);
 3. Run every other pattern over what is left.
 
 That ordering is the whole trick. Code is the main source of false positives for regex-based Markdown tools, so it goes first.
+
+Line endings matter in that first step too. Until 2.2.13 (27 December 2026), `REGEXP_FENCED_CODE` only recognized a closing fence followed by `\n` or the end of the input, so a block closed by Windows CRLF (`\r\n`) was missed, and its contents leaked into the other results. The core pattern and the copy in the blocks package now accept CRLF, CR and LF.
 
 ### The global-flag trap, and the factories
 
@@ -200,9 +202,10 @@ A growing share of "users" of a small utility like this are AI coding agents. Th
 - `AGENTS.md` explains the layout, the "how to add a regex" checklist and the rules (no `.js` files next to `.ts`, never commit `dist/`).
 - `SKILL.md` is a checklist an agent can follow: confirm the caller wants extraction rather than an AST, prefer `extract*`, never claim setext headings or reference links work.
 - All of these files are listed in `package.json` `files`, so they ship in the npm tarball, and an agent inspecting `node_modules/markdown-regex` finds them offline.
-- `examples/mcp-tool-shape.ts` shows how to wrap `extract*` as a JSON-in/JSON-out tool for an MCP server.
+- `examples/mcp-tool-shape.ts` shows how to wrap `extract*` as a JSON-in/JSON-out tool for an MCP server. After a build it runs directly with `node examples/mcp-tool-shape.ts` on Node 22.18+ or 24, because it imports the built `dist/index.js`.
+- `examples/recipes/` holds copy-paste recipes for frontmatter and custom blocks, auditing a document for missing alt text and skipped heading levels, fresh regex factories, and the CLI. The scripts assert their expected output and exit non-zero if the library drifts.
 
-Docs drift is the enemy here. A test proposed in PR #430, `tests/agent-docs.test.ts`, fails if any runtime export of a subpath or any CLI mode is missing from the agent docs.
+Docs drift is the enemy here. A test added in PR #430 and shipped in 2.2.1, `tests/agent-docs.test.ts`, fails if any runtime export of a subpath or any CLI mode is missing from the agent docs.
 
 ## Safety: ReDoS is the real risk
 
@@ -222,7 +225,18 @@ markdown-regex takes three precautions, documented in `SECURITY.md`:
 
 The security policy also says what is *not* claimed: immunity to every ReDoS gadget. Tools like `safe-regex` and `recheck` have false positives and false negatives, so the honest advice is to run untrusted input with a timeout or in a worker you can kill.
 
+### Dependencies and open security alerts
+
+The published package has zero runtime dependencies, but building and testing it still needs a development toolchain. Renovate opens the regular version-update PRs, and Dependabot opens security updates. On 29 December 2026, Dependabot shows two open alerts on `main`, both in development dependencies:
+
+- **#277 (critical), Vite.** The lockfile has Vite 8.3.5. Dependabot's PR #478 proposed 8.4.4, but it conflicts with `main` and has a failing changeset check. Draft PR #495 supersedes it: it updates Vite to 8.4.6 on top of current `main` and includes a patch changeset. #478 is still open and can be closed once #495 merges.
+- **#275 (low), minimatch.** Dependabot PR #463 proposes moving minimatch from 11.0.8 to 11.0.10. A separate `overrides` entry in `pnpm-workspace.yaml` already forces minimatch below 11.0.1 onto the patched 11.x line, which fixed the earlier alert #271.
+
+Code scanning also has seven open high-severity alerts (#17–#20 and #22–#24) for possible regular-expression denial of service in `extract.ts`, `extractors.ts` and `patterns/block.ts`. That is a good reminder that the nested-quantifier test above is only a heuristic.
+
 ## Testing against real documents
+
+On 29 December 2026, `pnpm test` runs 340 unit tests in 24 files, and the separate `pnpm test:fixtures` runs 16 more. Legacy JavaScript tests were removed in December, and some of their samples are kept in `tests/legacy-samples.test.ts`.
 
 Unit tests with one-line inputs are necessary but not sufficient. A regex that passes `'**bold**'` can still do something silly on a real newsletter. So the repo has a second suite: `fixtures/real-world/`. Each folder holds an `input.md` taken from real use (four of them come from markdown-to-email's sample content, credited in a `SOURCE.md`), plus snapshot files for `extract`, `frontmatter` and `blocks`. A separate Vitest config (`vitest.fixtures.config.ts`) discovers folders automatically, and a **Fixtures** workflow runs it on every PR and nightly.
 
@@ -233,8 +247,13 @@ Snapshots are only useful if you read their diffs. That brings us to the best bu
 While writing this article I ran `extract()` on a small document with a code block and looked at the result:
 
 ```js
+// Before 2.2.1:
 extract('Intro\n\n```js\nx\n```\n\nEnd').bold;   // ['CODE_BLOCK']
 extract('a **b** c').italic;                       // ['*b*']
+
+// Since 2.2.1:
+extract('Intro\n\n```js\nx\n```\n\nEnd').bold;   // []
+extract('a **b** c').italic;                       // []
 ```
 
 Two bugs, both hiding in plain sight inside the snapshots:
@@ -242,7 +261,7 @@ Two bugs, both hiding in plain sight inside the snapshots:
 - `extract()` replaced code with the placeholders `__CODE_BLOCK__` and `__INLINE_CODE__`. `REGEXP_STRONG` has two branches, `**text**` and `__text__`, and the second branch matched the placeholder. Every document with code reported phantom bold text.
 - `REGEXP_ITALIC` ran on text that still contained `**b**`, so every bold span was reported again as italic, asterisks included. The real-world snapshots had entries like `"* I AM SO BOLD and _ME TOO_ *"` in the italic list.
 
-The fix (PR #431) is small. The placeholders became Unicode private-use characters (`\uE000`, `\uE001`) that no Markdown pattern can match, and bold spans are unwrapped to their inner text before the italic pass. That last change also fixed a missing case: `**bold *it* bold**` now correctly yields italic `it`. Three fixture snapshots changed, and every change was a correction.
+The fix (PR #431, released in 2.2.1) is small. The placeholders became Unicode private-use characters (`\uE000`, `\uE001`) that no Markdown pattern can match, and bold spans are unwrapped to their inner text before the italic pass. That last change also fixed a missing case: `**bold *it* bold**` now correctly yields italic `it`. Three fixture snapshots changed, and every change was a correction.
 
 The lesson is about placeholders, not regexes. **A placeholder must be something your own grammar cannot produce.** Double underscores are Markdown syntax. Choose characters from outside the language.
 
@@ -252,20 +271,30 @@ Releases used to be manual: create a GitHub Release, and `npm-publish.yml` runs 
 
 In November the repo adopted [Changesets](https://github.com/changesets/changesets). You add a small Markdown fragment describing a change (by hand, via `pnpm changeset`, or through an **Add changeset** workflow in the Actions UI). On every push to `main`, `changesets.yml` collects pending fragments into a "Version packages" PR. A fixed group in `.changeset/config.json` keeps `markdown-regex` and the four private packages on the same version.
 
-Then Renovate bumped `changesets/action` to v2, which renamed every input (`publish` → `publish-script`, `version` → `version-script`, and so on). The workflow failed with "The following inputs have been renamed" on every push. The 2.2.0 Version PR had already merged, so 2.2.0 sat on `main`, never tagged and never published. At the time of writing, npm `latest` is still 2.1.1.
+Then Renovate bumped `changesets/action` to v2, which renamed every input (`publish` → `publish-script`, `version` → `version-script`, and so on). The workflow failed with "The following inputs have been renamed" on every push. The 2.2.0 Version PR had already merged, so 2.2.0 sat on `main`, never tagged and never published. In mid-November, npm `latest` was still 2.1.1.
 
-The fix (PR #429) does more than rename inputs, because of two GitHub and npm details:
+The fix (PR #429, merged on 17 November) does more than rename inputs, because of two GitHub and npm details:
 
 1. npm trusted publishing is bound to a specific workflow file. `npm-publish.yml` is the one npm trusts, so publishing should stay there.
 2. A GitHub Release created with the default `GITHUB_TOKEN` does **not** trigger `release: published` workflows, so "create a release and let the publish workflow pick it up" silently does nothing. `workflow_dispatch` is the documented exception.
 
-So the new flow is: Changesets runs `changeset git-tag`, the action pushes the tag and creates the GitHub Release from the changelog, and a final step runs `gh workflow run npm-publish.yml --ref markdown-regex@<version>`. Changesets reports what it tagged through an `ndjson` file named by the `CHANGESETS_OUTPUT` environment variable. I verified the event shape locally before relying on it:
+So the new flow is: Changesets runs `changeset git-tag`, the action pushes the tag and creates the GitHub Release from the changelog, and a final step runs `gh workflow run npm-publish.yml --ref markdown-regex@<version>`. That final step reads the action's `published-packages` output. Changesets itself reports what it tagged through an `ndjson` file named by the `CHANGESETS_OUTPUT` environment variable. I verified the event shape locally before relying on it:
 
 ```json
 {"type":"git-tag","tag":"markdown-regex@2.2.0","packageName":"markdown-regex"}
 ```
 
+The same day, 2.2.0 and then 2.2.1 were published to npm with provenance. The workflow now uses `changesets/action` v2.2.0, and 2.2.14 is `latest` on npm. PR #492 is the open "Version packages" PR for 2.2.15, which so far only records an update to `@types/node`.
+
+The next gap was smaller but related: some dependency updates merged without a changeset, and 2.2.2 had to include them retroactively. Since then, `add-bot-changeset.yml` writes a patch changeset into Renovate and Dependabot dependency PRs, skipping pnpm `packageManager` bumps and GitHub Actions-only updates. `npm-publish.yml` also accepts a manual `dry_run` input that packs the package without publishing.
+
 The lesson: **automated dependency updates need tests for the automation too.** The `changesets.yml` workflow only runs on `main`, so no PR check ever exercised it. Release workflows deserve a dry-run path you can trigger from a PR.
+
+## Keeping pull requests current
+
+With Renovate, Dependabot and Changesets all opening PRs, branches fall behind quickly. Since PR #490, `auto-rebase-prs.yml` calls the shared `LLazyEmail/pr-rebase/.github/workflows/reusable-auto-rebase.yml@v1` on every push to `main`, every six hours, and on manual dispatch. It updates PRs that are behind. Conflicting PRs get the `has-conflicts` label and a comment listing the conflicting files, and such a run fails so the conflicts are visible. PRs with failing checks get `checks-failing`. Renovate and Dependabot PRs are handed back to their bots, so Renovate regenerates its own lockfile. A real rebase with a force-push only happens through a manual dispatch with `rebase-conflicts: true`.
+
+On 29 December 2026 there are nine open PRs: the three PRs for the security fixes described above (#495, #478, #463), the 2.2.15 release PR (#492), four Renovate updates (glob #468, eslint #473, typescript-eslint #482, globals #487), and draft PR #494, which proposes a plan for the next cycle.
 
 ## Design decisions, summarized
 
