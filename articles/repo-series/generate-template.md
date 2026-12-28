@@ -26,7 +26,7 @@ This article is about how a "get rid of this module" script became a typed engin
 
 The package description is one line: "Configurable engine for rendering named email templates to HTML." The README adds the most important sentence right after it: "This package does not ship templates. You pass a catalog and render functions."
 
-It is published to GitHub Packages as `@llazyemail/generate-template`, version 1.9.1 at the time of writing, and needs Node.js 22.18 or newer. It has exactly one runtime dependency, [markup-generator](https://github.com/LLazyEmail/markup-generator), and every disk write goes through it.
+It is published to GitHub Packages as `@llazyemail/generate-template`, version 1.9.2 at the time of writing, and needs Node.js 22.18 or newer. It has exactly one runtime dependency, [markup-generator](https://github.com/LLazyEmail/markup-generator), and every disk write goes through it.
 
 In the LLazyEmail stack, the README calls this "the **generation** layer. It owns catalog lookup, payload resolution, the `run`/`writeAll` contract, and disk writes." It does not care how you render. A catalog entry's `render` can call Lit server-side rendering, React, a Postmark document builder or a plain template string. The organization schema (`docs/organization-schema.md`) names two consumers today: `postmark-transactional-template-simple` and `_playing_with_lit`.
 
@@ -103,6 +103,8 @@ Where does the data come from? [#19](https://github.com/LLazyEmail/generate-temp
 5. an optional `{id}.data.js` file under `dataDir`
 
 If nothing matches, you get a `NO_PAYLOAD` error rather than a template rendered with `undefined`. Date revival, which turns ISO strings back into `Date` objects, "is **off** unless `reviveDates: true`".
+
+Since 1.9.2 the order of the checks is stricter. `render`, `write` and `run` look up the catalog entry before loading a payload, so an id that is not in the catalog fails with `UNKNOWN_TEMPLATE` even when no payload was supplied; `NO_PAYLOAD` is only reported for ids that exist ([#111](https://github.com/LLazyEmail/generate-template/pull/111)). The same release made the last step consistent: a probed `{templateId}.data.js` or `{slug}.data.js` file that cannot be read or imported now fails with `NO_PAYLOAD`, the same code an explicit `dataPath` already produced ([#109](https://github.com/LLazyEmail/generate-template/pull/109)).
 
 ### Step 4: render in process
 
@@ -238,7 +240,7 @@ npm install @llazyemail/generate-template
 
 **Adopt it in a template repository.** Export `createProjectGenerator` from `generate-template.config.js`, build its catalog from the render functions you already have, then replace your build script with `generate-template --all --out=generated` and your output check with `generate-template assert`. `MIGRATION.md` walks through it.
 
-**Contribute.** Run `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint` and `npm run sandbox`, then open `sandbox/generated/index.html`. Add a changeset with `npx changeset` for any user-facing change. CI runs on Node 22, 24 and 26 ([#80](https://github.com/LLazyEmail/generate-template/pull/80)). If you work with an AI agent, `AGENTS.md` is the starting point, and `docs/architecture.md` asks to be read by section: "do not read this file end-to-end by default."
+**Contribute.** Run `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint` and `npm run sandbox`, then open `sandbox/generated/index.html`. Add a changeset with `npx changeset` for any user-facing change. CI runs on Node 22, 24 and 26 ([#80](https://github.com/LLazyEmail/generate-template/pull/80)). If you work with an AI agent, `AGENTS.md` is the starting point, and `docs/architecture.md` asks to be read by section: "do not read this file end-to-end by default." Since December 2026 there are also four short runnable examples in `examples/` (`01-programmatic.ts`, `02-explicit-payload.ts`, `03-error-handling.ts`, `04-cli-usage.ts`), each run by `tests/examples.test.ts` after a build, and a full flag-by-flag reference in `docs/cli-and-config.md` ([#110](https://github.com/LLazyEmail/generate-template/pull/110), [#112](https://github.com/LLazyEmail/generate-template/pull/112)).
 
 ## Lessons learned
 
@@ -252,8 +254,9 @@ npm install @llazyemail/generate-template
 
 ## What's next
 
-- **Fix the README version.** It says "Current version: **1.7.1**", while `package.json` and the latest release are 1.9.1.
-- **Wire the cascade.** The workflow already supports `workflow_call`, but no run of it appears in the Actions history yet, the repository's secrets do not include `CASCADE_TOKEN`, and no release workflow calls it. Its sibling email-template-workflows removed the same kind of cascade in its [#53](https://github.com/LLazyEmail/email-template-workflows/pull/53) in favour of each consumer's own Renovate or Dependabot, which is worth considering here too.
+- **Close the README version issue.** [#99](https://github.com/LLazyEmail/generate-template/pull/99) fixed the README on 17 November 2026: it no longer says "Current version: **1.7.1**" and points to `package.json` and `CHANGELOG.md` instead, so it cannot go stale. Issue [#100](https://github.com/LLazyEmail/generate-template/issues/100), which reported the stale version, is still open.
+- **Decide on the cascade.** The workflow already supports `workflow_call`, but no run of it appears in the Actions history, neither the repository nor the LLazyEmail organization has a `CASCADE_TOKEN` secret, and no release workflow calls it. Since [#99](https://github.com/LLazyEmail/generate-template/pull/99) the README says so under "Cascade bumps to consumers (not wired yet)", and the workflow stops in its first job with `CASCADE_TOKEN is not set` instead of failing later. Issue [#101](https://github.com/LLazyEmail/generate-template/issues/101) tracks it. Its sibling email-template-workflows removed the same kind of cascade in its [#53](https://github.com/LLazyEmail/email-template-workflows/pull/53) in favour of each consumer's own Renovate or Dependabot, which is worth considering here too.
+- **Merge the test build fix.** Draft [#117](https://github.com/LLazyEmail/generate-template/pull/117) builds once before the parallel tests start, so `tests/publish-files.test.ts` and `tests/examples.test.ts` no longer run `npm run build` while other tests execute files from `dist/`.
 - **Grow the server into the editor's backend.** The organization schema describes an online editor that calls generate-template-server for preview and zip download.
 - **Retire file templates.** `allowFileTemplates` exists for older consumers. Once they pass `render` functions, the spawn adapter can go.
 
