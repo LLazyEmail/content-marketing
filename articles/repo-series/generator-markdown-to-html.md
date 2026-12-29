@@ -134,7 +134,7 @@ I ran the built package against a set of inputs to see exactly what comes out:
 | `[docs](https://example.com)` | `linkAttributes: { target: '_blank', rel: 'noopener', className: 'external' }` | `<p><a href="https://example.com" target="_blank" rel="noopener" class="external">docs</a></p>` |
 | `Visit https://example.com` | `linkAttributes: { rel: 'nofollow' }` | `<p>Visit <a href="https://example.com" rel="nofollow">https://example.com</a></p>` |
 | `[docs][ref]` + `[ref]: https://example.com "T"` | `linkAttributes: { target: '_blank' }` | `<p><a href="https://example.com" title="T">docs</a></p>` |
-| `| a | b |` table | default | `<table>…</table>` |
+| `\| a \| b \|` table | default | `<table>…</table>` |
 | same table | `gfm: false` | a paragraph containing the literal pipes, not a table |
 | `Hello <b>bold</b> <script>alert(1)</script>` | default | `<p>Hello bold alert(1)</p>` |
 | `[x](javascript:alert(1))` | default | `<p><a href="javascript:alert(1)">x</a></p>` |
