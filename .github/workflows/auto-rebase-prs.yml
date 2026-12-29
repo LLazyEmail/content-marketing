@@ -1,43 +1,48 @@
-# Uses the auto-rebase composite action from LLazyEmail/pr-rebase.
-# See https://github.com/LLazyEmail/pr-rebase/tree/main/actions/auto-rebase
+# Keep open PRs current automatically. Runs after every push to main:
+# behind PRs get GitHub's update-branch; conflicting PRs get one comment
+# per head SHA listing the conflicting files (nothing is force-pushed).
+# Manual dispatch can target PRs and opt in to a real rebase (owner approval).
 name: Auto-rebase open PRs
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      pr-numbers:
+        description: Comma-separated PR numbers; empty selects all open PRs
+        type: string
+        default: ''
+      rebase-conflicts:
+        description: Allow git rebase and force-push with lease for conflicts
+        type: boolean
+        default: false
 
-# checks + statuses let report-failing-checks name red checks with GITHUB_TOKEN
-# (no AUTO_REBASE_TOKEN needed for names). A PAT is still needed if bot-updated
-# branches should re-trigger pull_request CI.
 permissions:
   contents: write
   pull-requests: write
-  checks: read
-  statuses: read
 
 jobs:
   rebase:
-    name: auto-rebase
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency:
-      group: auto-rebase-${{ github.repository }}
-      cancel-in-progress: false
-    steps:
-      - name: Attempt to update branches of open PRs
-        uses: LLazyEmail/pr-rebase/actions/auto-rebase@v1
-        with:
-          comment-on-update: true
-          # Make PRs this run can't fix visible. A sweep that skips a conflicting
-          # PR turns the run red, the PR gets has-conflicts, and PRs whose checks
-          # are red get a warning, a summary column and the checks-failing label.
-          conflict-label: has-conflicts
-          fail-on-skipped-conflicts: true
-          report-failing-checks: true
-          failing-checks-label: checks-failing
-          # Uncomment to enable conflict rebasing (force-push with lease)
-          # rebase-conflicts: true
-          # merge-fallback: true
-          # fail-on-conflict: false
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+    uses: LLazyEmail/pr-rebase/.github/workflows/reusable-auto-rebase.yml@d21107a8e832694916967900df1aedb041fa0e50 # v1.0.0
+    with:
+      pr-numbers: ${{ inputs.pr-numbers || '' }}
+      rebase-conflicts: ${{ inputs.rebase-conflicts || false }}
+      report-conflicts: true
+      comment-on-update: ${{ github.event_name != 'push' }}
+      # Opt in: conflicting fork PRs get a new base-repo PR ("Supersedes #N").
+      # Pair with examples/close-superseded-prs.yml.
+      # supersede-fork-prs: true
+      # supersede-union-paths: 'README.md website/docs/**/*.md'
+      # Preserve this repository's existing conflict and failing-check reporting.
+      conflict-label: has-conflicts
+      fail-on-skipped-conflicts: true
+      report-failing-checks: true
+      failing-checks-label: checks-failing
+      # Opt in: conflicts only in generated files (e.g. the docs-index page) are
+      # merge-updated instead of skipped; optionally rebuild them in the PR.
+      # generated-paths: docs/pages-index.md
+      # regenerate-command: node ./scripts/generate-docs-index.mjs
+    secrets: inherit
