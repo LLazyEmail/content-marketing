@@ -99,3 +99,10 @@ node --test scripts/test/*.test.mjs
 and temporary directories. It covers valid links, broken links and images, HTML
 and reference links, code-fence and inline-code ignoring, anchors, bare domains,
 `--strict`, `--json`, path filters and exit codes.
+
+`scripts/test/repo-series.test.mjs` enforces the structure of
+`articles/repo-series/`: paired article and sources files, front matter,
+heading order, non-empty sections, closed code fences, Markdown tables, and valid
+links and anchors. Unlike the repository-wide report above, a broken link in this
+series fails the test suite. New articles in that folder are picked up
+automatically.
